@@ -1,0 +1,34 @@
+# Target
+/target/
+**/*.rs.bk
+
+# Node
+node_modules/
+.pnpm-store/
+
+# Keys & secrets — never commit
+.keys/
+.env
+.env.*
+!.env.example
+*.json.keypair
+*-keypair.json
+id.json
+test-ledger/
+
+# Anchor / Solana
+.anchor/
+test-ledger/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Plan workspace (local ledger only)
+.superpowers/
+
+# Logs
+*.log
+npm-debug.log*
