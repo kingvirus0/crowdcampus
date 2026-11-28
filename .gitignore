@@ -32,3 +32,10 @@ test-ledger/
 # Logs
 *.log
 npm-debug.log*
+
+# Next.js
+.next/
+app/.next/
+app/test-results/
+*.tsbuildinfo
+next-env.d.ts

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CrowdCampus — Presentation Guide</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  :root {
+    --ink: #0f1b2d; --soft: #3b4a5f; --muted: #6b7789; --line: #e3e7ee;
+    --brand: #0e7c5a; --brand-soft: #e3f3ec; --amber: #b45309; --amber-soft: #fef3c7;
+    --violet: #6d3fc0; --violet-soft: #efe8fb; --sky: #1d5fbf; --sky-soft: #e4eefc;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); font: 10pt/1.47 "Noto Sans", "Segoe UI", Roboto, Arial, sans-serif; }
+  h1, h2, h3, .display { font-family: "Noto Serif", Georgia, "Times New Roman", serif; }
+  h1 { font-size: 30pt; line-height: 1.05; margin: 0 0 8pt; }
+  h2 { font-size: 16pt; margin: 0 0 6pt; padding-top: 2pt; }
+  h3 { font-size: 11.5pt; margin: 10pt 0 4pt; }
+  p { margin: 0 0 8pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 16pt; }
+  li { margin-bottom: 3pt; }
+  .page { break-after: page; }
+  .page:last-child { break-after: auto; }
+  .kicker { font-size: 8.5pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); margin-bottom: 6pt; }
+  .lead { font-size: 12.5pt; color: var(--soft); }
+  .muted { color: var(--muted); }
+  .small { font-size: 9pt; }
+  .card { border: 1px solid var(--line); border-radius: 8pt; padding: 7pt 10pt; margin: 0 0 7pt; break-inside: avoid; }
+  .say { border-left: 3pt solid var(--brand); background: var(--brand-soft); border-radius: 0 6pt 6pt 0; padding: 7pt 10pt; margin: 5pt 0 8pt; break-inside: avoid; }
+  .say::before { content: "SAY IT LIKE THIS"; display: block; font-size: 7.5pt; font-weight: 700; letter-spacing: .12em; color: var(--brand); margin-bottom: 2pt; }
+  .warn { border-left: 3pt solid var(--amber); background: var(--amber-soft); border-radius: 0 6pt 6pt 0; padding: 8pt 11pt; margin: 6pt 0 10pt; break-inside: avoid; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8pt; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8pt; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 9.5pt; break-inside: avoid; }
+  th, td { text-align: left; vertical-align: top; padding: 5pt 7pt; border-bottom: 1px solid var(--line); }
+  th { font-size: 8pt; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  code, .mono { font-family: "Noto Sans Mono", "DejaVu Sans Mono", monospace; font-size: 8.8pt; }
+  .num { display: inline-flex; width: 17pt; height: 17pt; border-radius: 50%; background: var(--ink); color: #fff; align-items: center; justify-content: center; font-size: 8.5pt; font-weight: 700; margin-right: 5pt; }
+  .tag { display: inline-block; padding: 1pt 6pt; border-radius: 10pt; font-size: 8pt; font-weight: 700; }
+  .tag.done { background: var(--brand-soft); color: var(--brand); }
+  .tag.next { background: var(--sky-soft); color: var(--sky); }
+  .tag.later { background: #eef0f3; color: var(--soft); }
+  .cover { min-height: 245mm; display: flex; flex-direction: column; }
+  .cover .hero { margin-top: 50mm; }
+  .cover .foot { margin-top: auto; border-top: 1px solid var(--line); padding-top: 9pt; }
+  .mark { display: inline-flex; width: 30pt; height: 30pt; border-radius: 7pt; background: var(--brand); color: #fff; align-items: center; justify-content: center; font-weight: 800; font-size: 13pt; margin-bottom: 14pt; font-family: "Noto Serif", Georgia, serif; }
+  .timeline td:first-child { white-space: nowrap; font-weight: 700; width: 58pt; }
+  .qa .q { font-weight: 700; margin-bottom: 2pt; }
+  svg text { font-family: "Noto Sans", Arial, sans-serif; }
+</style>
+</head>
+<body>
+
+<!-- 1. COVER -->
+<section class="page cover">
+  <div class="hero">
+    <div class="mark">C</div>
+    <div class="kicker">Presentation guide</div>
+    <h1>CrowdCampus</h1>
+    <p class="lead display" style="font-size:16pt;margin-bottom:14pt">Great Ideas Deserve a Chance.</p>
+    <p class="lead">Crowdfunding for student projects where the money is held in escrow on Solana and released one milestone at a time, only when backers approve the work.</p>
+  </div>
+  <div class="foot small muted">
+    <p><strong style="color:var(--ink)">How to use this guide.</strong> Read pages 2–4 to understand the project well enough to explain it in your own words. Page 5 is the live demo script. Page 6 covers what is real today and what is next, so you never overclaim. Page 7 prepares you for judges' questions. Page 8 is about the name.</p>
+    <p>Prepared 28 November 2026. Network: Solana Devnet (test network). Token: Demo USD (test token, no real value).</p>
+  </div>
+</section>
+
+<!-- 2. PROBLEM + IDEA -->
+<section class="page">
+  <div class="kicker">1 · The story</div>
+  <h2>The problem</h2>
+  <p>Every campus is full of good ideas that never get built: a solar pump for the faculty farm, a dataset for a Nigerian language, a smartphone tool for a clinic. The students usually need a small amount of money, a few hundred to a few thousand dollars, and they don't have it.</p>
+  <p>People who could help (alumni, parents, local businesses, the diaspora) often won't give, for one reason: <strong>trust</strong>. Once money is sent, nobody knows whether it was spent on the project, and nothing happens if the project quietly dies.</p>
+
+  <div class="say">Students have the ideas. Supporters have the money. What's missing between them is trust. Once you give, you have no way to know the money was used for the project, and no way to get it back if it wasn't.</div>
+
+  <h2 style="margin-top:10pt">The idea: accountable funding</h2>
+  <p>CrowdCampus fixes the trust gap with <strong>milestone escrow</strong>. Instead of handing all the money to the team on day one:</p>
+  <ol>
+    <li>The team splits its goal into 1–5 <strong>milestones</strong>, each with a clear proof (receipts, photos, a dataset, a demo) and a share of the money.</li>
+    <li>Backers' money goes into an <strong>escrow vault</strong> that nobody can touch directly. Not the team, and not us.</li>
+    <li>When a milestone is done, the team posts the evidence and <strong>backers vote</strong>. A bigger contribution means a bigger vote.</li>
+    <li>If backers approve, <strong>only that milestone's share is released</strong>. The rest stays locked.</li>
+    <li>If the project fails or misses its deadlines, <strong>backers get back what's left</strong>, in proportion to what they gave.</li>
+  </ol>
+  <div class="say">It's like paying a builder in stages: you pay for the foundation when the foundation is done, not the whole house up front. On CrowdCampus, the backers are the ones who check the work.</div>
+
+  <h3>Worked example</h3>
+  <table>
+    <tr><th>Project raises 10,000 Demo USD</th><th>Share</th><th>Released when</th></tr>
+    <tr><td>Milestone 1: pumps bought and installed</td><td>50% · 5,000</td><td>Backers approve photos and receipts</td></tr>
+    <tr><td>Milestone 2: drip lines across the farm</td><td>30% · 3,000</td><td>Backers approve a site walkthrough</td></tr>
+    <tr><td>Milestone 3: harvest report published</td><td>20% · 2,000</td><td>Backers approve the report</td></tr>
+  </table>
+  <p class="small muted">If the project fails after milestone 1, the 5,000 still in the vault is refunded to backers pro-rata. The team never had access to it.</p>
+</section>
+
+<!-- 3. SOLANA -->
+<section class="page">
+  <div class="kicker">2 · Where Solana fits</div>
+  <h2>Why this needs a blockchain at all</h2>
+  <p>The whole promise is "nobody can run off with the money". If CrowdCampus kept the money in its own bank account, you would just be trusting <em>us</em> instead of the students. That moves the trust problem instead of solving it.</p>
+  <p>On Solana, the escrow rules are a <strong>program</strong> (a smart contract) that runs on the network. The money sits in a vault that only that program controls, and the program only moves it when its rules are met: a passed vote releases a tranche, a failed project allows refunds. Nobody can override that, including the people who built CrowdCampus.</p>
+  <div class="say">We didn't build a company you have to trust. We wrote the rules into Solana, where everyone can see them and nobody can break them, not even us.</div>
+
+  <h3>Money flow</h3>
+  <svg viewBox="0 0 640 175" width="88%" style="display:block;margin:0 auto" role="img" aria-label="Money flows from backers into a program-controlled vault, then to the team per approved milestone or back to backers as refunds">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3b4a5f"/></marker></defs>
+    <rect x="6" y="52" width="120" height="62" rx="10" fill="#e4eefc" stroke="#1d5fbf"/>
+    <text x="66" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1b2d">Backers</text>
+    <text x="66" y="98" text-anchor="middle" font-size="10" fill="#3b4a5f">fund in Demo USD</text>
+    <line x1="128" y1="83" x2="232" y2="83" stroke="#3b4a5f" stroke-width="1.6" marker-end="url(#a)"/>
+    <text x="180" y="74" text-anchor="middle" font-size="10" fill="#3b4a5f">deposit</text>
+    <rect x="236" y="30" width="168" height="106" rx="12" fill="#0f1b2d"/>
+    <text x="320" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Escrow vault</text>
+    <text x="320" y="80" text-anchor="middle" font-size="10" fill="#c9d2de">controlled only by the</text>
+    <text x="320" y="94" text-anchor="middle" font-size="10" fill="#c9d2de">CrowdCampus program</text>
+    <text x="320" y="118" text-anchor="middle" font-size="10" fill="#7fd1b0">rules: votes · deadlines · shares</text>
+    <line x1="406" y1="62" x2="508" y2="40" stroke="#0e7c5a" stroke-width="1.6" marker-end="url(#a)"/>
+    <text x="452" y="36" text-anchor="middle" font-size="10" fill="#0e7c5a">milestone approved</text>
+    <rect x="512" y="14" width="122" height="54" rx="10" fill="#e3f3ec" stroke="#0e7c5a"/>
+    <text x="573" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1b2d">Student team</text>
+    <text x="573" y="55" text-anchor="middle" font-size="10" fill="#3b4a5f">gets that share only</text>
+    <line x1="406" y1="106" x2="508" y2="128" stroke="#b45309" stroke-width="1.6" marker-end="url(#a)"/>
+    <text x="452" y="140" text-anchor="middle" font-size="10" fill="#b45309">project failed</text>
+    <rect x="512" y="104" width="122" height="54" rx="10" fill="#fef3c7" stroke="#b45309"/>
+    <text x="573" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1b2d">Refunds</text>
+    <text x="573" y="145" text-anchor="middle" font-size="10" fill="#3b4a5f">back to backers, pro-rata</text>
+  </svg>
+
+  <h3>Why Solana specifically</h3>
+  <div class="grid2">
+    <div class="card"><strong>Fees small enough for students.</strong> A transaction typically costs a fraction of a US cent, so a backer giving 5 dollars and a student submitting evidence don't lose money to fees. On many other chains, fees would eat small donations.</div>
+    <div class="card"><strong>Fast.</strong> Transactions usually confirm in a second or two, so funding and voting feel like a normal web app instead of a wait.</div>
+    <div class="card"><strong>Stablecoins built in.</strong> Solana has native USDC (a digital dollar), so pledges hold their value. Nobody is funding a project in a coin that might drop 20% before the money is released. The demo uses a test token, Demo USD, in its place.</div>
+    <div class="card"><strong>Transparent by default.</strong> Every deposit, vote, release and refund is public. Anyone can check a project's vault in Solana Explorer without trusting our website.</div>
+    <div class="card"><strong>Global from day one.</strong> An alumnus in London or a parent in Kano can back a project with a wallet. No card or bank-transfer barriers between countries.</div>
+    <div class="card"><strong>Programs can own money.</strong> Solana lets a program own an account (a "PDA"). That is exactly what an escrow vault needs: an account no person holds the key to.</div>
+  </div>
+</section>
+
+<!-- 4. HOW IT MAPS -->
+<section class="page">
+  <div class="kicker">3 · Under the hood</div>
+  <h2>Each feature, and the Solana piece behind it</h2>
+  <p class="muted">You don't need to recite this. It's here so you can answer "how does that actually work?" with confidence.</p>
+  <table>
+    <tr><th style="width:30%">What the user sees</th><th>What happens on Solana</th></tr>
+    <tr><td>A student launches a project</td><td><code>create_project</code> creates a <strong>Project</strong> account holding the goal, deadline and milestone shares, plus its own <strong>Vault</strong> token account owned by the program.</td></tr>
+    <tr><td>A backer clicks <em>Fund</em></td><td><code>fund_project</code> moves tokens from the backer's wallet into the vault and records the amount in a <strong>BackerRecord</strong>. Creators can't fund their own project.</td></tr>
+    <tr><td>The funding deadline passes</td><td><code>close_funding</code> (anyone can trigger it): goal met → project becomes <em>Active</em>; goal missed → <em>Failed</em> and full refunds open.</td></tr>
+    <tr><td>The team posts evidence</td><td><code>submit_milestone</code> stores a fingerprint (hash) of the evidence on-chain and opens a vote with a deadline.</td></tr>
+    <tr><td>Backers vote</td><td><code>vote_on_milestone</code>: each backer votes once, weighted by what they contributed. A <strong>VoteRecord</strong> account prevents double voting.</td></tr>
+    <tr><td>The vote is counted</td><td><code>finalize_vote</code>: a clear majority passes or rejects early; otherwise at the deadline it needs a minimum turnout (quorum) and a majority. Ties reject.</td></tr>
+    <tr><td>Money is released</td><td><code>release_funds</code> sends exactly that milestone's share from the vault to the team. The last milestone sweeps any rounding leftovers.</td></tr>
+    <tr><td>A project fails</td><td><code>mark_project_failed</code> (rejected twice, or deadline missed), then each backer calls <code>refund_backer</code> for their pro-rata share of what remains.</td></tr>
+  </table>
+
+  <h3>Two extra trust features worth mentioning</h3>
+  <div class="card"><strong>Tamper-proof project pages.</strong> When a project is published, a SHA-256 fingerprint of its description and milestones is stored on-chain. If anyone edits the page afterwards, the fingerprint no longer matches and the site shows a warning. The launch wizard already computes this fingerprint live.</div>
+  <div class="card"><strong>Rules are frozen per project.</strong> Voting time, turnout threshold and resubmission limits are copied into each project when it is created, so changing the platform's settings later can't change the rules on money already pledged.</div>
+
+  <div class="say">The website is just a window. The money and the rules live on Solana. If our website disappeared tomorrow, every backer could still get their refund straight from the program.</div>
+</section>
+
+<!-- 5. DEMO SCRIPT -->
+<section class="page">
+  <div class="kicker">4 · The live demo</div>
+  <h2>A 3-minute demo script</h2>
+  <p class="muted">Start the site with <code>npm run dev</code> in <code>crowdcampus/app</code> and open <code>localhost:3001</code>. Open the landing page fresh in a <strong>new private window</strong> so the build animation plays. It plays once per visit, and the footer has a <em>Replay the build</em> button.</p>
+  <table class="timeline">
+    <tr><td>0:00–0:25</td><td><strong>Landing page.</strong> Let the cursor crew build the page. <em>"These cursors are students from different campuses building together. That's the idea behind the whole platform."</em> Then state the problem: ideas without funding, funders without trust.</td></tr>
+    <tr><td>0:25–0:55</td><td><strong>Scroll to "Milestone escrow, in plain terms".</strong> Explain the 50/30/20 example: the team can only ever have the share for work that was approved.</td></tr>
+    <tr><td>0:55–1:30</td><td><strong>Explore → open "Open Yoruba Speech Recognition Dataset".</strong> Show the roadmap: milestone 1 released, milestone 2 being voted on (85% approve), milestone 3 locked. Point at the <strong>Escrow panel</strong>: what's held, what's released, what must happen next.</td></tr>
+    <tr><td>1:30–1:50</td><td><strong>Open "Adire Textile Print Studio" (Failed).</strong> <em>"Milestone 2 was rejected. The project failed, and the 1,200 still in escrow goes back to backers. The team never touched it."</em></td></tr>
+    <tr><td>1:50–2:30</td><td><strong>Launch a project.</strong> Walk through the wizard quickly, add milestones that must total 100%, and stop on Review to show the <strong>metadata hash</strong>: <em>"this fingerprint goes on-chain, so the page can't be quietly edited later."</em></td></tr>
+    <tr><td>2:30–3:00</td><td><strong>Close on Solana.</strong> Fractions of a cent per transaction, a stable digital dollar, a public audit trail, and a vault nobody holds the key to. Then the honest roadmap (next page).</td></tr>
+  </table>
+  <div class="warn"><strong>Be honest in the demo.</strong> The projects on screen are labelled "Demo data". Funding, voting and publishing buttons are marked "Coming soon" because the escrow program isn't live on Devnet yet. Say so plainly. Judges trust teams that are clear about what's real.</div>
+</section>
+
+<!-- 6. STATUS + ROADMAP -->
+<section class="page">
+  <div class="kicker">5 · What's real today</div>
+  <h2>Built, next, later</h2>
+  <table>
+    <tr><th style="width:16%">Status</th><th>Item</th></tr>
+    <tr><td><span class="tag done">Built</span></td><td>Full website prototype: landing page, Explore (search, filters, sort), project pages with milestone roadmap and Escrow panel, 6-step launch wizard with validation, autosave and the live metadata hash, login and sign-up screens.</td></tr>
+    <tr><td><span class="tag done">Built</span></td><td>The "swarm build" intro: a crew of named cursors that draws, types and fills the page as it loads.</td></tr>
+    <tr><td><span class="tag done">Built</span></td><td>Complete technical spec for the escrow program, including every instruction, rule, edge case and test.</td></tr>
+    <tr><td><span class="tag next">Next</span></td><td>Escrow program (Anchor) with full tests, deployed to Solana Devnet with a Demo USD token.</td></tr>
+    <tr><td><span class="tag next">Next</span></td><td>Wallet connection (Phantom, Solflare) so Fund, Vote, Release and Refund work for real, with Explorer links for every transaction.</td></tr>
+    <tr><td><span class="tag next">Next</span></td><td>Accounts and storage (Supabase): email sign-in, project descriptions, images and evidence uploads.</td></tr>
+    <tr><td><span class="tag later">Later</span></td><td>Student verification by university email (for example <code>futminna.edu.ng</code>, <code>unilag.edu.ng</code>), campus pages and leaderboards, dashboards for creators and backers.</td></tr>
+    <tr><td><span class="tag later">Later</span></td><td>Real USDC on mainnet, after a security audit. Fiat on-ramps so backers can pay without already owning crypto.</td></tr>
+  </table>
+  <div class="say">Today you're seeing the product experience and the full design of the escrow rules. Next is putting that program on Solana Devnet so every deposit, vote and release is a real transaction you can check in Solana Explorer.</div>
+
+  <h3>Who it's for</h3>
+  <div class="grid3">
+    <div class="card"><strong>Students</strong><br><span class="small">Get funding without a bank loan or a single wealthy sponsor, and build a public track record.</span></div>
+    <div class="card"><strong>Backers</strong><br><span class="small">Alumni, parents, diaspora and local businesses can give knowing their money only moves for real progress.</span></div>
+    <div class="card"><strong>Universities</strong><br><span class="small">Show off student innovation and reward the teams that deliver.</span></div>
+  </div>
+</section>
+
+<!-- 7. Q&A -->
+<section class="page qa">
+  <div class="kicker">6 · Be ready for these</div>
+  <h2>Questions judges will ask</h2>
+  <div class="card"><p class="q">"Why not just use GoFundMe?"</p>GoFundMe hands the money over and hopes for the best. CrowdCampus releases money in stages, only after backers approve each one, and refunds whatever is left if the project fails. That's the difference.</div>
+  <div class="card"><p class="q">"What if the team just never submits anything?"</p>Every milestone has a submission deadline. If it passes, anyone can mark the project failed, and backers claim refunds of everything still in the vault.</div>
+  <div class="card"><p class="q">"Can backers gang up and reject good work?"</p>The team gets a second chance to resubmit with better evidence. Votes are weighted by contribution, and evidence is public, so a bad-faith rejection is visible to everyone. Rejecting also means backers only get back money not yet released, so they gain nothing by blocking honest progress.</div>
+  <div class="card"><p class="q">"Can someone fake lots of backers to control a vote?"</p>Votes are weighted by money, not by number of wallets, so splitting money across many wallets doesn't add voting power. There's also a minimum contribution, and creators can't fund or vote on their own project.</div>
+  <div class="card"><p class="q">"Crypto is volatile. Won't the money lose value?"</p>Projects are funded in a stable digital dollar (USDC on Solana). The demo uses a test version, Demo USD.</div>
+  <div class="card"><p class="q">"My parents don't have crypto wallets."</p>True today. Phantom and Solflare take a minute to set up, and fiat on-ramps (card or bank to USDC) are on the roadmap so backers can pay like a normal checkout.</div>
+  <div class="card"><p class="q">"Is this an investment?"</p>No. It's donation-style support, with no equity, interest or returns. The site says this on every Fund dialog.</div>
+  <div class="card"><p class="q">"Is it safe? Has it been audited?"</p>It runs on Devnet with test tokens, and the program is not audited. We'd get an audit before real money. Say this plainly.</div>
+</section>
+
+<!-- 8. NAME -->
+<section class="page">
+  <div class="kicker">7 · The name</div>
+  <h2>Keep "CrowdCampus", or rename?</h2>
+  <p>"CrowdCampus" says what it is, but it's generic and it describes the crowd, not the thing that makes the product special: money that's <em>locked until the work is proven</em>. Stronger names point at that.</p>
+  <table>
+    <tr><th style="width:20%">Name</th><th>Why it fits</th><th style="width:26%">Watch out for</th></tr>
+    <tr><td><strong>Àjọ</strong></td><td>Yoruba for a community savings pool, where people put money together and trust the group to use it fairly. Instantly familiar in Nigeria, and it's exactly the product, modernised.</td><td>Several Nigerian fintech products already use "Ajo"; check before committing. Variants: <em>AjoFund</em>, <em>Campus Ajo</em>.</td></tr>
+    <tr><td><strong>Unlockd</strong></td><td>Says the mechanism in one word: funds unlock as milestones are proven. Works internationally.</td><td>Dropped-vowel names are trendy but harder to say aloud.</td></tr>
+    <tr><td><strong>Milestone</strong></td><td>Plain, trustworthy, self-explaining. "Back it on Milestone."</td><td>Very common word, so domains and handles will be taken.</td></tr>
+    <tr><td><strong>QuadFund</strong></td><td>The quad is the heart of a campus. Short, campus-coded, easy to remember.</td><td>"Quadratic funding" is a separate crypto concept; someone may mix them up.</td></tr>
+    <tr><td><strong>Vouch</strong></td><td>Backers vouch for a team, then vouch for each milestone with their vote. Short and friendly.</td><td>Used by other apps; pair it, e.g. <em>Vouch Campus</em>.</td></tr>
+    <tr><td><strong>SeedVault</strong></td><td>Seed funding and a vault, which describes the escrow exactly.</td><td>Solana Mobile already has a "Seed Vault" wallet feature. Avoid it for a Solana hackathon.</td></tr>
+  </table>
+  <div class="say">Recommendation: <strong>Àjọ</strong> if you want a story judges remember ("we took the savings circle Nigerians already trust and put its rules on Solana"), or <strong>Unlockd</strong> if you want a name that explains the product anywhere in the world.</div>
+  <p class="small muted">These names have not been checked against trademarks, domains or app stores. Do that before you commit.</p>
+</section>
+
+</body>
+</html>

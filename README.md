@@ -7,8 +7,19 @@
 ## Stack
 
 - Anchor 0.32.1 · Solana CLI 4.4.2 · `@coral-xyz/anchor` 0.32.1
-- Next.js + Supabase (planned, Phases 3+)
+- Next.js demo in `app/` (Supabase integration is planned)
 - LiteSVM program tests (in progress)
+
+## Website demo
+
+From `app/`, run `npm ci` and `npm run dev`, then open <http://localhost:3001>.
+On a project page, **Offer resources** lets you pledge API credits or a gifted
+subscription. Pledges stay in that browser; nothing is sent to the team or added
+to the funding total. No wallet or API keys are needed.
+
+For browser tests, run `npx playwright install chromium` once and then `npm test`
+from `app/`. To use an existing Chromium installation, set `CHROMIUM_PATH` to its
+executable instead.
 
 ## Docs
 

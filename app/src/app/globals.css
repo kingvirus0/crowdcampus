@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/* Light is the base. Every theme redefines the same tokens below.
+   "night" is a surface that stays dark in every theme (primary buttons,
+   the escrow explainer, chips) so white text on it always works. */
+@theme {
+  --color-ink: #0f1b2d;
+  --color-ink-soft: #3b4a5f;
+  --color-muted: #6b7789;
+  --color-line: #e3e7ee;
+  --color-paper: #fbfaf7;
+  --color-card: #ffffff;
+  --color-night: #0f1b2d;
+  --color-night-soft: #24344c;
+  --color-brand: #0e7c5a;
+  --color-brand-dark: #0a5e44;
+  --color-brand-soft: #e3f3ec;
+  --color-amber: #b45309;
+  --color-amber-soft: #fef3c7;
+  --color-sky: #1d5fbf;
+  --color-sky-soft: #e4eefc;
+  --color-violet: #6d3fc0;
+  --color-violet-soft: #efe8fb;
+  --color-rose: #b42318;
+  --color-rose-soft: #fde8e7;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+:root {
+  color-scheme: light;
+  --pattern: none;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-ink: #e8edf4;
+  --color-ink-soft: #b4c0cf;
+  --color-muted: #8593a6;
+  --color-line: #243247;
+  --color-paper: #0a1220;
+  --color-card: #111c2e;
+  --color-night: #16243a;
+  --color-night-soft: #213350;
+  --color-brand: #2bb685;
+  --color-brand-dark: #4fd3a2;
+  --color-brand-soft: #0f3326;
+  --color-amber: #f0a43a;
+  --color-amber-soft: #3a2a0e;
+  --color-sky: #6ea8ff;
+  --color-sky-soft: #142a4d;
+  --color-violet: #b195ff;
+  --color-violet-soft: #2a1d4d;
+  --color-rose: #ff8a80;
+  --color-rose-soft: #3d1615;
+}
+
+/* Adire: indigo resist-dyed cloth, cream thread, gold accents. */
+html[data-theme="adire"] {
+  color-scheme: dark;
+  --color-ink: #f4ecd8;
+  --color-ink-soft: #d6cdb6;
+  --color-muted: #a49d8c;
+  --color-line: #2c3a78;
+  --color-paper: #101a4a;
+  --color-card: #16225a;
+  --color-night: #0a1238;
+  --color-night-soft: #1c2a6b;
+  --color-brand: #e0a526;
+  --color-brand-dark: #f3c25a;
+  --color-brand-soft: #3a3320;
+  --color-amber: #ffb36b;
+  --color-amber-soft: #3e2a1c;
+  --color-sky: #9cc0ff;
+  --color-sky-soft: #1d2d6e;
+  --color-violet: #d0b4ff;
+  --color-violet-soft: #2c2466;
+  --color-rose: #ff9c8f;
+  --color-rose-soft: #47203a;
+  --pattern:
+    radial-gradient(circle at 50% 50%, rgb(244 236 216 / 0.07) 0 3px, transparent 3.5px) 0 0 / 28px 28px,
+    radial-gradient(circle at 50% 50%, rgb(244 236 216 / 0.05) 0 1.5px, transparent 2px) 14px 14px / 28px 28px,
+    repeating-linear-gradient(45deg, transparent 0 46px, rgb(244 236 216 / 0.035) 46px 48px),
+    repeating-linear-gradient(-45deg, transparent 0 46px, rgb(244 236 216 / 0.035) 46px 48px);
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  background: var(--pattern), var(--color-paper);
+  background-attachment: fixed;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Brand buttons keep white text in light/dark; Adire's gold needs dark text. */
+html[data-theme="adire"] .bg-brand {
+  color: #10173d;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
