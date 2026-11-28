@@ -6,6 +6,8 @@ import type { Milestone, Project } from "@/lib/types";
 import { deadlineLabel, pct, shortHash, usd } from "@/lib/format";
 import { ComingSoon, Cover, DemoBadge, ProgressBar, StatusBadge, VerifiedBadge } from "@/components/ui";
 import { FundButton } from "./FundButton";
+import { LiveProjectView } from "@/components/chain/LiveProjectView";
+import { fetchChainProject, getMeta } from "@/lib/chain/store";
 import { ResourcePledges } from "./ResourcePledges";
 
 export function generateStaticParams() {
@@ -13,13 +15,25 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
-  const p = getProject((await params).id);
+  const id = (await params).id;
+  const p = getProject(id);
+  if (!p) {
+    const meta = await getMeta(id);
+    return { title: `${meta?.draft.title ?? "On-chain project"} · CrowdCampus` };
+  }
   return { title: p ? `${p.title} · CrowdCampus` : "Project · CrowdCampus" };
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ id: string }> }) {
-  const p = getProject((await params).id);
-  if (!p) notFound();
+  const id = (await params).id;
+  const p = getProject(id);
+  if (!p) {
+    // Not a demo project: treat the id as an on-chain Project address.
+    const chain = await fetchChainProject(id);
+    if (!chain) notFound();
+    const meta = await getMeta(id);
+    return <LiveProjectView initial={chain} draft={meta?.draft ?? null} />;
+  }
   const percent = pct(p.raised, p.goal);
 
   return (

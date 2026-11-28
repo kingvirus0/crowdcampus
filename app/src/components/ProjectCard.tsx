@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Project } from "@/lib/types";
 import { deadlineLabel, pct, usd } from "@/lib/format";
-import { Cover, DemoBadge, ProgressBar, StatusBadge, VerifiedBadge } from "./ui";
+import { Cover, DemoBadge, LiveBadge, ProgressBar, StatusBadge, VerifiedBadge } from "./ui";
 
 export function ProjectCard({ p }: { p: Project }) {
   const percent = pct(p.raised, p.goal);
@@ -15,7 +15,7 @@ export function ProjectCard({ p }: { p: Project }) {
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge status={p.status} />
-          {p.isDemo && <DemoBadge />}
+          {p.isDemo ? <DemoBadge /> : <LiveBadge />}
           <span className="text-xs text-muted">{p.category}</span>
         </div>
         <div>

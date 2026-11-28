@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation";
 import { Swarm, type Builder } from "./engine";
 import { FollowSwarm } from "./follow";
 import "./swarm.css";
+import { PLAYED_KEY } from "@/lib/boot";
 
-export const PLAYED_KEY = "cc-swarm-played";
 export const REPLAY_EVENT = "cc-swarm-replay";
 export const CREW_TOGGLE_EVENT = "cc-crew-toggle";
 export const CREW_OFF_KEY = "cc-crew-off";
@@ -27,8 +27,6 @@ const CREW: Builder[] = [
 ];
 const BUILDERS = CREW.slice(0, 6);
 
-/** Runs before paint (in <head>) so unbuilt elements never flash. */
-export const SWARM_BOOT_SCRIPT = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('${PLAYED_KEY}')){document.documentElement.classList.add('sb-run');setTimeout(function(){if(!window.__sbStarted)document.documentElement.classList.remove('sb-run')},3000)}}catch(e){}`;
 
 type Phase = "building" | "waiting" | "done" | null;
 

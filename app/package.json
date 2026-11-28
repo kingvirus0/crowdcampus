@@ -7,11 +7,17 @@
     "build": "next build",
     "start": "next start -p 3001",
     "typecheck": "tsc --noEmit",
-    "test": "playwright test"
+    "test": "playwright test",
+    "devnet:setup": "tsx scripts/devnet/setup.mts",
+    "devnet:demo": "tsx scripts/devnet/demo.mts",
+    "devnet:faucet": "tsx scripts/devnet/faucet.mts",
+    "test:siws": "node scripts/test-siws.mjs"
   },
   "dependencies": {
+    "@coral-xyz/anchor": "^0.32.1",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
+    "@solana/spl-token": "^0.4.15",
     "@solana/wallet-adapter-base": "^0.9.28",
     "@solana/wallet-adapter-react": "^0.15.40",
     "@solana/wallet-adapter-react-ui": "^0.9.40",
@@ -34,6 +40,7 @@
     "@types/react-dom": "^19.3.0",
     "postcss": "^8.5.34",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
     "typescript": "^5.8.2"
   }
 }

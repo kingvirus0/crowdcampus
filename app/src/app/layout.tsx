@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Footer, Header } from "@/components/SiteChrome";
-import { SWARM_BOOT_SCRIPT, SwarmBuild } from "@/swarm/SwarmBuild";
-import { THEME_BOOT_SCRIPT } from "@/components/ThemeSwitcher";
+import { SwarmBuild } from "@/swarm/SwarmBuild";
+import { SWARM_BOOT_SCRIPT, THEME_BOOT_SCRIPT } from "@/lib/boot";
 import { WalletProviders } from "@/components/wallet/WalletProviders";
 
 export const metadata: Metadata = {

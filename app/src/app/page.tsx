@@ -3,6 +3,10 @@ import { ButtonLink } from "@/components/ui";
 import { ProjectCard } from "@/components/ProjectCard";
 import { HeroVault } from "@/components/vault/HeroVault";
 import { DEMO_PROJECTS } from "@/lib/demo-data";
+import { liveCards } from "@/lib/chain/cards";
+
+// Live stats come from devnet; refresh every 30 seconds.
+export const revalidate = 30;
 import { usd } from "@/lib/format";
 
 const STEPS = [
@@ -51,9 +55,11 @@ const FAQ = [
   },
 ];
 
-export default function Home() {
-  const live = DEMO_PROJECTS.filter((p) => !p.isDemo);
-  const featured = DEMO_PROJECTS.filter((p) => ["Funding", "Voting", "Active"].includes(p.status)).slice(0, 3);
+export default async function Home() {
+  const live = await liveCards(); // real devnet projects only, never demo data
+  const featured = [...live.filter((p) => p.title !== "On-chain project"), ...DEMO_PROJECTS]
+    .filter((p) => ["Funding", "Voting", "Active"].includes(p.status))
+    .slice(0, 3);
 
   return (
     <>

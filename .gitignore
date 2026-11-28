@@ -39,3 +39,6 @@ app/.next/
 app/test-results/
 *.tsbuildinfo
 next-env.d.ts
+
+# Local off-chain metadata store for live devnet projects
+app/data/

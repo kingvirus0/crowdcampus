@@ -43,6 +43,17 @@ export function DemoBadge() {
   );
 }
 
+export function LiveBadge() {
+  return (
+    <span
+      className="inline-flex items-center gap-1 rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-semibold text-brand-dark"
+      title="Real project on Solana devnet. Figures are read from the chain."
+    >
+      <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden /> Live on devnet
+    </span>
+  );
+}
+
 export function VerifiedBadge() {
   return (
     <span className="inline-flex items-center gap-1 text-xs font-medium text-brand-dark" title="Student status verified">

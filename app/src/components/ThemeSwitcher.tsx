@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Moon, Sparkles, Sun } from "lucide-react";
+import { THEME_KEY } from "@/lib/boot";
 
 export const THEMES = [
   { id: "light", label: "Light", Icon: Sun },
@@ -9,11 +10,8 @@ export const THEMES = [
   { id: "adire", label: "Adire", Icon: Sparkles },
 ] as const;
 export type ThemeId = (typeof THEMES)[number]["id"];
-export const THEME_KEY = "cc-theme";
 export const THEME_EVENT = "cc-theme-change";
 
-/** Runs before paint: saved choice, else the OS preference. */
-export const THEME_BOOT_SCRIPT = `try{var t=localStorage.getItem('${THEME_KEY}');if(t!=='light'&&t!=='dark'&&t!=='adire'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}`;
 
 export function ThemeSwitcher() {
   const [theme, setTheme] = useState<ThemeId | null>(null);

@@ -29,3 +29,16 @@ export const projectDraftSchema = z
   });
 
 export type ProjectDraft = z.infer<typeof projectDraftSchema>;
+
+/**
+ * The exact object whose canonical SHA-256 becomes the on-chain metadata_hash.
+ * Numbers are encoded as decimal strings (spec §14.4).
+ */
+export function hashPayload(d: ProjectDraft) {
+  return {
+    ...d,
+    goal: String(d.goal),
+    durationDays: String(d.durationDays),
+    milestones: d.milestones.map((m) => ({ ...m, percent: String(m.percent) })),
+  };
+}

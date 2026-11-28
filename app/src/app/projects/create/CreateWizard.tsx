@@ -3,9 +3,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { Check, Plus, Trash2 } from "lucide-react";
 import { CATEGORIES } from "@/lib/types";
-import { projectDraftSchema, type ProjectDraft } from "@/lib/schema";
+import { hashPayload, projectDraftSchema, type ProjectDraft } from "@/lib/schema";
 import { canonicalMetadataHash } from "@/lib/canonical";
 import { usd } from "@/lib/format";
+import { PublishPanel } from "./PublishPanel";
 
 const STORAGE_KEY = "crowdcampus:draft:v1";
 
@@ -84,12 +85,7 @@ export function CreateWizard() {
       return;
     }
     const d = result.data;
-    canonicalMetadataHash({
-      ...d,
-      goal: String(d.goal),
-      durationDays: String(d.durationDays),
-      milestones: d.milestones.map((m) => ({ ...m, percent: String(m.percent) })),
-    }).then(setHash, () => setHash(""));
+    canonicalMetadataHash(hashPayload(d)).then(setHash, () => setHash(""));
   }, [step, result]);
 
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setDraft((d) => ({ ...d, [k]: v }));
@@ -292,13 +288,17 @@ export function CreateWizard() {
                     page wasn&apos;t edited afterwards.
                   </p>
                 </div>
-                <button
-                  type="button"
-                  disabled
-                  className="w-full cursor-not-allowed rounded-lg bg-line px-5 py-3 font-semibold text-ink-soft"
-                >
-                  Publish to Devnet · Coming soon
-                </button>
+                <PublishPanel
+                  draft={result.data}
+                  hash={hash}
+                  onPublished={() => {
+                    try {
+                      localStorage.removeItem(STORAGE_KEY);
+                    } catch {
+                      /* nothing saved */
+                    }
+                  }}
+                />
               </>
             )}
           </div>
