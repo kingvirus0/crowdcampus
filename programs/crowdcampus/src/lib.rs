@@ -17,7 +17,7 @@ use errors::CrowdError;
 use events::*;
 use state::*;
 
-declare_id!("HdC3u771yvJzw8mxaBxDtiGri7Dzx7KaSEm2XLhzQbwN");
+declare_id!("6oG8GG6m7X4RcYtZ2vWVwxzSRAe23PH37e9h3e92Lp1F");
 
 #[derive(AnchorSerialize, AnchorDeserialize, Clone, Copy)]
 pub struct ConfigParams {

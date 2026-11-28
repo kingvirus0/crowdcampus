@@ -1,0 +1,40 @@
+# Builds the CrowdCampus Anchor program to a deployable .so and runs the
+# math unit tests. Download the artifact with:
+#   gh run download --name crowdcampus-program --dir target/deploy
+name: Build program
+
+on:
+  push:
+    paths:
+      - "programs/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - ".github/workflows/build-program.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Solana CLI (Agave stable)
+        run: |
+          sh -c "$(curl -sSfL https://release.anza.xyz/stable/install)"
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
+
+      - name: Math unit tests
+        run: cargo test -p crowdcampus --lib
+
+      - name: Build SBF program
+        run: |
+          solana --version
+          cargo-build-sbf --manifest-path programs/crowdcampus/Cargo.toml --sbf-out-dir target/deploy
+          ls -la target/deploy
+          sha256sum target/deploy/crowdcampus.so
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crowdcampus-program
+          path: target/deploy/crowdcampus.so
+          if-no-files-found: error

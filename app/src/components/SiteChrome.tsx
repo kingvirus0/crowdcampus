@@ -2,6 +2,7 @@ import Link from "next/link";
 import { GraduationCap } from "lucide-react";
 import { CrewToggleButton, ReplayBuildButton } from "@/swarm/SwarmBuild";
 import { ThemeSwitcher } from "./ThemeSwitcher";
+import { WalletButton } from "./wallet/WalletButton";
 
 export function Header() {
   return (
@@ -20,12 +21,7 @@ export function Header() {
           <Link href="/projects/create" className="hidden rounded-md px-3 py-2 text-ink-soft hover:text-ink sm:inline-block">
             Launch a project
           </Link>
-          <Link href="/auth/login" className="hidden rounded-md px-3 py-2 sm:inline-block text-ink-soft hover:text-ink">
-            Log in
-          </Link>
-          <Link href="/auth/register" className="rounded-lg bg-night px-3.5 py-2 text-white hover:bg-night-soft">
-            Sign up
-          </Link>
+          <WalletButton />
           <span className="ml-1">
             <ThemeSwitcher />
           </span>

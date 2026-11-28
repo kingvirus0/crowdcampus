@@ -3,6 +3,7 @@ import "./globals.css";
 import { Footer, Header } from "@/components/SiteChrome";
 import { SWARM_BOOT_SCRIPT, SwarmBuild } from "@/swarm/SwarmBuild";
 import { THEME_BOOT_SCRIPT } from "@/components/ThemeSwitcher";
+import { WalletProviders } from "@/components/wallet/WalletProviders";
 
 export const metadata: Metadata = {
   title: "CrowdCampus — Turning Campus Ideas Into Reality",
@@ -17,10 +18,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT + SWARM_BOOT_SCRIPT }} />
       </head>
       <body className="min-h-screen">
-        <Header />
-        <main>{children}</main>
-        <Footer />
-        <SwarmBuild />
+        <WalletProviders>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+          <SwarmBuild />
+        </WalletProviders>
       </body>
     </html>
   );
