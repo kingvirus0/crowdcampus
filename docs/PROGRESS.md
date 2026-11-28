@@ -30,4 +30,6 @@
 2. Task 2: program skeleton (errors, events, state types).
 
 ### Remote
-- GitHub: filled after `gh repo create` (see git remote -v).
+- GitHub: https://github.com/kingvirus0/crowdcampus (public)
+- Branch: `main` → `origin/main`
+- First commit: `d426a81` `chore(phase1): WIP scaffold, plan, toolchain docs`
