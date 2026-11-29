@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { Swarm, type Builder } from "./engine";
 import { FollowSwarm } from "./follow";
 import "./swarm.css";
-import { PLAYED_KEY } from "@/lib/boot";
+import { PLAYED_KEY, readBuildMode } from "@/lib/boot";
 
 export const REPLAY_EVENT = "cc-swarm-replay";
 export const CREW_TOGGLE_EVENT = "cc-crew-toggle";
@@ -47,7 +47,9 @@ export function SwarmBuild() {
   const pathname = usePathname();
   const firstPath = useRef(pathname);
 
-  const run = useCallback(() => {
+  const pendingNav = useRef(false);
+
+  const run = useCallback((speed = 1) => {
     swarm.current?.destroy();
     try {
       sessionStorage.setItem(PLAYED_KEY, "1");
@@ -55,7 +57,7 @@ export function SwarmBuild() {
       /* storage blocked: it just replays next visit */
     }
     seeded.current = false;
-    const s = new Swarm(BUILDERS, { onPhase: setPhase });
+    const s = new Swarm(BUILDERS, { onPhase: setPhase, speed });
     swarm.current = s;
     s.start();
   }, []);
@@ -86,9 +88,33 @@ export function SwarmBuild() {
       }
       return !on;
     });
+    // Rebuild every page: when an internal link is clicked, hide the next page's
+    // buildable parts *before* Next renders it, so it never flashes up finished.
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const onClick = (e: MouseEvent) => {
+      if (reduced || readBuildMode() !== "every") return;
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || url.pathname === location.pathname) return;
+      swarm.current?.destroy();
+      swarm.current = null;
+      document.documentElement.classList.add("sb-run");
+      pendingNav.current = true;
+      // Failsafe: if navigation doesn't happen, show the page normally.
+      setTimeout(() => {
+        if (pendingNav.current) {
+          pendingNav.current = false;
+          document.documentElement.classList.remove("sb-run");
+        }
+      }, 4000);
+    };
+    document.addEventListener("click", onClick, true);
     window.addEventListener(REPLAY_EVENT, replay);
     window.addEventListener(CREW_TOGGLE_EVENT, toggle);
     return () => {
+      document.removeEventListener("click", onClick, true);
       window.removeEventListener(REPLAY_EVENT, replay);
       window.removeEventListener(CREW_TOGGLE_EVENT, toggle);
       swarm.current?.destroy();
@@ -108,13 +134,19 @@ export function SwarmBuild() {
     f.setActive(idle && crewOn);
   }, [phase, crewOn]);
 
-  // Client-side navigation: show the new page as-is, never half-built.
+  // Client-side navigation: rebuild the new page (faster than a first visit),
+  // or show it as-is if rebuilding is switched off.
   useEffect(() => {
-    if (pathname !== firstPath.current) {
+    if (pathname === firstPath.current) return;
+    firstPath.current = pathname;
+    if (pendingNav.current) {
+      pendingNav.current = false;
+      // Let React commit the new page before the crew looks for its parts.
+      requestAnimationFrame(() => run(1.6));
+    } else {
       swarm.current?.destroy();
-      firstPath.current = pathname;
     }
-  }, [pathname]);
+  }, [pathname, run]);
 
   // "Waiting" = the visible part is built; the crew builds the rest on scroll.
   const [hint, setHint] = useState(false);

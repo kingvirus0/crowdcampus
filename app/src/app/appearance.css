@@ -1,0 +1,212 @@
+/*
+ * Appearance: a colour theme (data-theme on <html>) and a surface style
+ * (data-style on <html>) that combine freely. Themes only redefine colour
+ * tokens; styles only change materials (shadows, radii, textures) of the
+ * existing components: .bg-card surfaces, .bg-brand buttons, inputs and
+ * progress bars. Both are set before paint by lib/boot.ts.
+ */
+
+/* ------------------------------------------------------------------ Solana theme */
+html[data-theme="solana"] {
+  color-scheme: dark;
+  --color-ink: #f3f0ff;
+  --color-ink-soft: #c9c3e6;
+  --color-muted: #8f88b2;
+  --color-line: #2a2347;
+  --color-paper: #0b0a16;
+  --color-card: #15122b;
+  --color-night: #100d24;
+  --color-night-soft: #241d4a;
+  --color-brand: #9945ff;
+  --color-brand-dark: #c49bff;
+  --color-brand-soft: #231642;
+  --color-amber: #ffbe5c;
+  --color-amber-soft: #3a2a12;
+  --color-sky: #19c3ff;
+  --color-sky-soft: #0f2742;
+  --color-violet: #c79bff;
+  --color-violet-soft: #251a4a;
+  --color-rose: #ff6b8e;
+  --color-rose-soft: #3d1428;
+  --sol-green: #14f195;
+  --pattern:
+    radial-gradient(60rem 40rem at 0% 0%, rgb(153 69 255 / 0.16), transparent 60%),
+    radial-gradient(50rem 35rem at 100% 100%, rgb(20 241 149 / 0.1), transparent 60%),
+    linear-gradient(rgb(255 255 255 / 0.025) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, rgb(255 255 255 / 0.025) 1px, transparent 1px) 0 0 / 44px 44px;
+}
+/* Solana's purple-to-green gradient on progress, headlines and the logo mark. */
+html[data-theme="solana"] [role="progressbar"] > div {
+  background-image: linear-gradient(90deg, #9945ff, #14f195);
+}
+html[data-theme="solana"] h1 {
+  background: linear-gradient(90deg, #ffffff 35%, #b78cff 70%, #14f195);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-theme="solana"] header a span.bg-brand {
+  background-image: linear-gradient(135deg, #9945ff, #14f195);
+}
+html[data-theme="solana"] .bg-brand:hover {
+  box-shadow: 0 0 0 1px rgb(20 241 149 / 0.5), 0 0 24px rgb(153 69 255 / 0.45);
+}
+
+/* ------------------------------------------------------------------ shared style tokens */
+html {
+  --raise: none;
+  --raise-sm: none;
+  --inset: none;
+}
+
+/* ------------------------------------------------------------------ Neumorphism */
+/* One soft material: surfaces share the page colour and are pushed out of it or pressed into it. */
+html[data-style="neu"] {
+  --color-card: var(--color-paper);
+  --neu-hi: color-mix(in srgb, var(--color-paper) 55%, white);
+  --neu-lo: color-mix(in srgb, var(--color-paper) 78%, black);
+  --raise: 8px 8px 16px var(--neu-lo), -8px -8px 16px var(--neu-hi);
+  --raise-sm: 4px 4px 9px var(--neu-lo), -4px -4px 9px var(--neu-hi);
+  --inset: inset 4px 4px 9px var(--neu-lo), inset -4px -4px 9px var(--neu-hi);
+}
+html[data-style="neu"][data-theme="light"] {
+  --color-paper: #e7ebf0;
+  --color-line: #d3d9e1;
+  --color-muted: #59677a;
+}
+html[data-style="neu"]:is([data-theme="dark"], [data-theme="solana"], [data-theme="adire"]) {
+  --neu-hi: color-mix(in srgb, var(--color-paper) 88%, white);
+  --neu-lo: color-mix(in srgb, var(--color-paper) 45%, black);
+}
+html[data-style="neu"] body {
+  background: var(--color-paper);
+}
+html[data-style="neu"] .bg-card {
+  border-color: transparent !important;
+  box-shadow: var(--raise);
+}
+html[data-style="neu"] :is(.bg-brand, .bg-night):is(a, button) {
+  box-shadow: var(--raise-sm);
+}
+html[data-style="neu"] :is(input:not([type="range"]):not([type="checkbox"]), select, textarea) {
+  background: var(--color-paper) !important;
+  border-color: transparent !important;
+  box-shadow: var(--inset);
+}
+html[data-style="neu"] [role="progressbar"] {
+  background: var(--color-paper);
+  box-shadow: var(--inset);
+  padding: 2px;
+  height: 0.75rem;
+}
+html[data-style="neu"] :is(a, button):active {
+  box-shadow: var(--inset) !important;
+}
+
+/* ------------------------------------------------------------------ Claymorphism */
+html[data-style="clay"] {
+  --clay-shadow: 0 18px 30px -14px color-mix(in srgb, var(--color-violet) 45%, transparent),
+    inset 0 -6px 12px color-mix(in srgb, var(--color-violet) 14%, transparent), inset 0 6px 10px rgb(255 255 255 / 0.55);
+  --clay-shadow-sm: 0 10px 18px -8px color-mix(in srgb, var(--color-violet) 45%, transparent),
+    inset 0 -4px 8px rgb(0 0 0 / 0.12), inset 0 4px 6px rgb(255 255 255 / 0.4);
+}
+html[data-style="clay"][data-theme="light"] {
+  --color-paper: #f3eefc;
+}
+html[data-style="clay"]:is([data-theme="dark"], [data-theme="solana"], [data-theme="adire"]) {
+  --clay-shadow: 0 18px 30px -12px rgb(0 0 0 / 0.65), inset 0 -6px 12px rgb(0 0 0 / 0.3), inset 0 6px 10px rgb(255 255 255 / 0.07);
+  --clay-shadow-sm: 0 10px 18px -8px rgb(0 0 0 / 0.6), inset 0 -4px 8px rgb(0 0 0 / 0.3), inset 0 4px 6px rgb(255 255 255 / 0.1);
+}
+html[data-style="clay"] .bg-card {
+  border-color: transparent !important;
+  box-shadow: var(--clay-shadow);
+}
+html[data-style="clay"] :is(.rounded-xl, .rounded-2xl, .rounded-3xl).bg-card {
+  border-radius: 1.75rem;
+}
+html[data-style="clay"] :is(.bg-brand, .bg-night):is(a, button) {
+  border-radius: 1rem;
+  box-shadow: var(--clay-shadow-sm);
+}
+html[data-style="clay"] [role="progressbar"] {
+  height: 0.75rem;
+  box-shadow: inset 0 3px 6px rgb(0 0 0 / 0.18);
+}
+html[data-style="clay"] :is(input:not([type="range"]):not([type="checkbox"]), select, textarea) {
+  border-radius: 1rem;
+  border-color: transparent !important;
+  box-shadow: inset 0 3px 8px rgb(0 0 0 / 0.14);
+}
+
+/* ------------------------------------------------------------------ Glass */
+html[data-style="glass"] body {
+  background:
+    radial-gradient(40rem 30rem at 10% 10%, color-mix(in srgb, var(--color-brand) 30%, transparent), transparent 65%),
+    radial-gradient(36rem 28rem at 90% 20%, color-mix(in srgb, var(--color-sky) 28%, transparent), transparent 65%),
+    radial-gradient(34rem 26rem at 60% 95%, color-mix(in srgb, var(--color-amber) 24%, transparent), transparent 65%),
+    var(--color-paper);
+  background-attachment: fixed;
+}
+html[data-style="glass"] .bg-card {
+  background-color: color-mix(in srgb, var(--color-card) 55%, transparent) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.35);
+  backdrop-filter: blur(16px) saturate(1.35);
+  border-color: color-mix(in srgb, white 35%, transparent) !important;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.12);
+}
+html[data-style="glass"]:is([data-theme="dark"], [data-theme="solana"], [data-theme="adire"]) .bg-card {
+  border-color: rgb(255 255 255 / 0.12) !important;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.4);
+}
+html[data-style="glass"] header {
+  -webkit-backdrop-filter: blur(16px) saturate(1.35);
+  backdrop-filter: blur(16px) saturate(1.35);
+}
+
+/* ------------------------------------------------------------------ Skeuomorphism */
+/* Real materials: linen ground, stitched paper cards, glossy gel buttons, a brushed-metal vault. */
+html[data-style="skeuo"] body {
+  background:
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.045) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.035) 0 1px, transparent 1px 3px),
+    var(--color-paper);
+}
+html[data-style="skeuo"][data-theme="light"] {
+  --color-paper: #e2d6c1;
+  --color-card: #fbf7ef;
+  --color-line: #c7b597;
+  --color-muted: #6a5842;
+  --color-ink-soft: #4d3f2e;
+}
+html[data-style="skeuo"] .bg-card {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.18), rgb(0 0 0 / 0.04));
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.5) inset, 0 6px 14px rgb(40 25 10 / 0.28), 0 1px 2px rgb(40 25 10 / 0.35);
+}
+html[data-style="skeuo"] :is(.rounded-2xl, .rounded-3xl).bg-card {
+  outline: 1.5px dashed color-mix(in srgb, var(--color-ink) 28%, transparent);
+  outline-offset: -7px;
+}
+html[data-style="skeuo"] :is(.bg-brand, .bg-night):is(a, button) {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.32), rgb(255 255 255 / 0.06) 48%, rgb(0 0 0 / 0.1) 52%, rgb(0 0 0 / 0));
+  border: 1px solid rgb(0 0 0 / 0.28);
+  text-shadow: 0 -1px 0 rgb(0 0 0 / 0.35);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.35) inset, 0 2px 4px rgb(0 0 0 / 0.3);
+}
+html[data-style="skeuo"] .bg-night:not(a):not(button) {
+  background-image: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.035) 0 1px, rgb(0 0 0 / 0.05) 1px 2px, transparent 2px 4px),
+    linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(0 0 0 / 0.15));
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.12) inset, 0 10px 24px rgb(0 0 0 / 0.35);
+}
+html[data-style="skeuo"] [role="progressbar"] {
+  height: 0.8rem;
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.45), 0 1px 0 rgb(255 255 255 / 0.5);
+}
+html[data-style="skeuo"] [role="progressbar"] > div {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.45), rgb(255 255 255 / 0) 55%, rgb(0 0 0 / 0.15));
+}
+html[data-theme="solana"][data-style="skeuo"] [role="progressbar"] > div {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0) 55%, rgb(0 0 0 / 0.15)), linear-gradient(90deg, #9945ff, #14f195);
+}
+html[data-style="skeuo"] :is(input:not([type="range"]):not([type="checkbox"]), select, textarea) {
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.2);
+}

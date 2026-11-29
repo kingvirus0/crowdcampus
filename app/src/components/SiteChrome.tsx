@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { GraduationCap } from "lucide-react";
 import { CrewToggleButton, ReplayBuildButton } from "@/swarm/SwarmBuild";
-import { ThemeSwitcher } from "./ThemeSwitcher";
+import { AppearanceButton } from "./AppearancePanel";
 import { WalletButton } from "./wallet/WalletButton";
 
 export function Header() {
@@ -23,7 +23,7 @@ export function Header() {
           </Link>
           <WalletButton />
           <span className="ml-1">
-            <ThemeSwitcher />
+            <AppearanceButton />
           </span>
         </nav>
       </div>

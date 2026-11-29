@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./appearance.css";
 import { Footer, Header } from "@/components/SiteChrome";
 import { SwarmBuild } from "@/swarm/SwarmBuild";
 import { SWARM_BOOT_SCRIPT, THEME_BOOT_SCRIPT } from "@/lib/boot";
 import { WalletProviders } from "@/components/wallet/WalletProviders";
+import { AppearancePanel } from "@/components/AppearancePanel";
 
 export const metadata: Metadata = {
   title: "CrowdCampus — Turning Campus Ideas Into Reality",
@@ -23,6 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main>{children}</main>
           <Footer />
           <SwarmBuild />
+          <AppearancePanel />
         </WalletProviders>
       </body>
     </html>

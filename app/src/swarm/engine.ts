@@ -24,6 +24,8 @@ export interface Builder {
 
 export interface SwarmCallbacks {
   onPhase?: (phase: "building" | "waiting" | "done") => void;
+  /** Animation speed multiplier: 1 for a first visit, faster when rebuilding on navigation. */
+  speed?: number;
 }
 
 export const GLYPHS: Record<Glyph, (c: string) => string> = {
@@ -110,7 +112,9 @@ export class Swarm {
   constructor(
     private crew: Builder[],
     private cb: SwarmCallbacks = {}
-  ) {}
+  ) {
+    this.speed = cb.speed ?? 1;
+  }
 
   start() {
     const root = document.documentElement;
