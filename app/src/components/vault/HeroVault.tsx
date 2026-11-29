@@ -17,7 +17,7 @@ function Placeholder() {
 export function HeroVault() {
   return (
     <figure data-build="frame" className="relative">
-      <div className="aspect-[5/4] w-full">
+      <div className="aspect-[5/4] w-full overflow-hidden rounded-3xl border border-line">
         <VaultScene />
       </div>
       <figcaption className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-muted">
@@ -27,8 +27,9 @@ export function HeroVault() {
         </span>
         <span>
           <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-brand align-middle" />
-          Approved milestone released to the team
+          Votes pass, one milestone&apos;s share goes to the team
         </span>
+        <span className="hidden sm:inline">Drag to rotate</span>
       </figcaption>
     </figure>
   );

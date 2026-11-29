@@ -1,13 +1,16 @@
-import { ArrowRight, CheckCircle2, FileCheck2, Lock, RotateCcw, Vote } from "lucide-react";
+import { ArrowRight, CheckCircle2, ExternalLink, FileCheck2, GraduationCap, HandCoins, Lock, ShieldCheck, Vote, Zap } from "lucide-react";
 import { ButtonLink } from "@/components/ui";
 import { ProjectCard } from "@/components/ProjectCard";
 import { HeroVault } from "@/components/vault/HeroVault";
 import { DEMO_PROJECTS } from "@/lib/demo-data";
+import { usd } from "@/lib/format";
 import { liveCards } from "@/lib/chain/cards";
+import { recentActivity } from "@/lib/chain/activity";
+import { PROGRAM_ID, explorerAddr, explorerTx } from "@/lib/chain/program";
+import { EscrowPlayground } from "@/components/landing/EscrowPlayground";
 
 // Live stats come from devnet; refresh every 30 seconds.
 export const revalidate = 30;
-import { usd } from "@/lib/format";
 
 const STEPS = [
   {
@@ -57,6 +60,7 @@ const FAQ = [
 
 export default async function Home() {
   const live = await liveCards({ all: true }); // every real devnet project, never demo data
+  const activity = await recentActivity(8);
   const featured = [...(await liveCards()), ...DEMO_PROJECTS]
     .filter((p) => ["Funding", "Voting", "Active"].includes(p.status))
     .slice(0, 3);
@@ -87,22 +91,39 @@ export default async function Home() {
         <HeroVault />
         </div>
 
-        <div data-build="frame" className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
-          {live.length === 0 ? (
-            <div className="bg-card p-6 sm:col-span-3">
-              <p className="text-sm font-semibold text-ink">Live platform stats</p>
-              <p className="mt-1 text-sm text-ink-soft">
-                No real projects yet. Stats here are computed only from live projects, never from demo data, and appear
-                when the first one launches on Devnet.
-              </p>
-            </div>
-          ) : (
-            <>
-              <Stat label="Raised in escrow" value={`${usd(live.reduce((s, p) => s + p.raised, 0))} Demo USD`} />
-              <Stat label="Projects" value={String(live.length)} />
-              <Stat label="Backers" value={String(live.reduce((s, p) => s + p.backers, 0))} />
-            </>
-          )}
+      </section>
+
+      {/* The problem, in one line */}
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        <div data-build="frame" className="grid gap-6 rounded-3xl border border-line bg-card p-8 sm:p-10 md:grid-cols-3">
+          <div className="md:col-span-1">
+            <p className="text-xs font-semibold uppercase tracking-widest text-brand">Why this exists</p>
+            <h2 className="mt-2 font-display text-3xl font-bold leading-tight">Students have ideas. Backers want proof.</h2>
+          </div>
+          <div className="grid gap-4 text-sm leading-relaxed text-ink-soft sm:grid-cols-2 md:col-span-2">
+            <p>
+              <strong className="text-ink">The usual way:</strong> you send money to a team, then hope. If the project stalls,
+              the money is gone and nobody can say where it went.
+            </p>
+            <p>
+              <strong className="text-ink">CrowdCampus:</strong> the money waits in a Solana vault. The team gets each share
+              only after backers approve real evidence, and if the project fails, backers get back what&apos;s left.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive escrow */}
+      <section id="try-it" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-12 sm:px-6">
+        <div className="mb-8 max-w-2xl">
+          <h2 data-build="type" className="font-display text-3xl font-bold">See the escrow work</h2>
+          <p data-build="frame" className="mt-2 text-ink-soft">
+            Run a project from funding to payout in under a minute. Approve a milestone and watch its share unlock, or
+            reject it twice and watch the backers get refunded.
+          </p>
+        </div>
+        <div data-build="frame">
+          <EscrowPlayground />
         </div>
       </section>
 
@@ -143,40 +164,72 @@ export default async function Home() {
         </ol>
       </section>
 
-      {/* Escrow explainer */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <div data-build="frame" className="grid gap-10 rounded-3xl bg-night p-8 text-white sm:p-12 lg:grid-cols-2">
-          <div>
-            <h2 className="font-display text-3xl font-bold">Milestone escrow, in plain terms</h2>
-            <p className="mt-4 leading-relaxed text-white/75">
-              A project raising 10,000 Demo USD with milestones of 50%, 30% and 20% can only ever receive 5,000 after
-              its first approved milestone. The rest stays locked in the vault until the next one passes.
+      {/* Live on Solana */}
+      <section id="on-chain" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6">
+        <div data-build="frame" className="grid gap-8 rounded-3xl bg-night p-8 text-white sm:p-12 lg:grid-cols-[1fr_1.15fr]">
+          <div className="flex flex-col gap-5">
+            <p className="text-xs font-semibold uppercase tracking-widest text-emerald-300">Live on Solana devnet</p>
+            <h2 className="font-display text-3xl font-bold leading-tight">The rules are code anyone can check.</h2>
+            <p className="leading-relaxed text-white/75">
+              The escrow is a Solana program, not a promise in our database. Nobody at CrowdCampus can move escrowed money.
+              Every deposit, vote, release and refund is a public transaction.
             </p>
-            <p className="mt-4 leading-relaxed text-white/75">
-              The rules live in a Solana program, not in our database. Nobody at CrowdCampus can move escrowed funds.
-            </p>
+            <ul className="grid gap-3 text-sm text-white/80">
+              <li className="flex gap-3"><Zap className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" aria-hidden />Fees are a fraction of a cent, so a 5-dollar backer isn&apos;t eaten by costs.</li>
+              <li className="flex gap-3"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" aria-hidden />Each project&apos;s description is fingerprinted on-chain, so pages can&apos;t be quietly edited.</li>
+              <li className="flex gap-3"><HandCoins className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" aria-hidden />Funded in a stable token (Demo USD on devnet), so pledges hold their value.</li>
+            </ul>
+            <a href={explorerAddr(PROGRAM_ID)} target="_blank" rel="noreferrer" className="inline-flex w-fit items-center gap-2 rounded-lg bg-white/10 px-4 py-2.5 text-sm font-semibold ring-1 ring-white/20 hover:bg-white/15">
+              View the program on Solana Explorer <ExternalLink className="h-4 w-4" aria-hidden />
+            </a>
           </div>
-          <div className="space-y-3">
-            {[
-              { label: "Milestone 1 · 50%", amount: "5,000", state: "Released after vote", done: true },
-              { label: "Milestone 2 · 30%", amount: "3,000", state: "Locked until approved", done: false },
-              { label: "Milestone 3 · 20%", amount: "2,000", state: "Locked until approved", done: false },
-            ].map((m) => (
-              <div key={m.label} data-build="frame" className="flex items-center justify-between rounded-xl bg-card/5 px-5 py-4 ring-1 ring-white/10">
-                <div>
-                  <p className="font-semibold">{m.label}</p>
-                  <p className="text-sm text-white/60">{m.state}</p>
-                </div>
-                <div className="flex items-center gap-2 font-mono text-lg">
-                  {m.done ? <CheckCircle2 className="h-5 w-5 text-emerald-300" aria-hidden /> : <Lock className="h-5 w-5 text-white/40" aria-hidden />}
-                  {m.amount}
-                </div>
-              </div>
-            ))}
-            <div className="flex items-center gap-3 rounded-xl bg-card/5 px-5 py-4 text-sm text-white/70 ring-1 ring-white/10">
-              <RotateCcw className="h-5 w-5 shrink-0" aria-hidden />
-              If the project fails, the 5,000 still locked goes back to backers, pro-rata.
+          <div className="flex flex-col gap-3">
+            <div className="grid grid-cols-3 gap-3">
+              <LiveStat label="Raised in escrow" value={usd(live.reduce((s, p) => s + p.raised, 0))} />
+              <LiveStat label="Projects on-chain" value={String(live.length)} />
+              <LiveStat label="Backers" value={String(live.reduce((s, p) => s + p.backers, 0))} />
             </div>
+            <div className="rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">
+              <p className="mb-3 flex items-center gap-2 text-sm font-semibold">
+                <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" /><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" /></span>
+                Latest program transactions
+              </p>
+              {activity.length === 0 ? (
+                <p className="text-sm text-white/60">Couldn&apos;t reach devnet just now. The program link above always works.</p>
+              ) : (
+                <ul className="divide-y divide-white/10 text-sm">
+                  {activity.map((a) => (
+                    <li key={a.signature} className="flex items-center justify-between gap-3 py-2">
+                      <span className={a.ok ? "" : "text-rose-300"}>{a.action}{a.ok ? "" : " (failed)"}</span>
+                      <span className="flex items-center gap-3 text-xs text-white/55">
+                        {a.time ? ago(a.time) : ""}
+                        <a href={explorerTx(a.signature)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-mono text-emerald-300 hover:underline">
+                          {a.signature.slice(0, 6)}… <ExternalLink className="h-3 w-3" aria-hidden />
+                        </a>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Two audiences */}
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div className="grid gap-6 md:grid-cols-2">
+          <div data-build="frame" className="flex flex-col gap-4 rounded-3xl border border-line bg-card p-8">
+            <GraduationCap className="h-8 w-8 text-brand" aria-hidden />
+            <h2 className="font-display text-2xl font-bold">For students</h2>
+            <p className="text-ink-soft">Split your idea into milestones, publish it on-chain in minutes, and build a public track record that backers can verify.</p>
+            <div className="mt-auto"><ButtonLink href="/projects/create">Launch your project <ArrowRight className="h-4 w-4" aria-hidden /></ButtonLink></div>
+          </div>
+          <div data-build="frame" className="flex flex-col gap-4 rounded-3xl border border-line bg-card p-8">
+            <HandCoins className="h-8 w-8 text-brand" aria-hidden />
+            <h2 className="font-display text-2xl font-bold">For backers</h2>
+            <p className="text-ink-soft">Alumni, parents, the diaspora and local businesses: give knowing your money only moves for proven progress, and comes back if it doesn&apos;t.</p>
+            <div className="mt-auto"><ButtonLink href="/explore" variant="secondary">Find a project to back <ArrowRight className="h-4 w-4" aria-hidden /></ButtonLink></div>
           </div>
         </div>
       </section>
@@ -204,11 +257,19 @@ export default async function Home() {
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+function LiveStat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="bg-card p-6">
-      <p className="text-sm text-muted">{label}</p>
-      <p className="mt-1 font-display text-3xl font-bold">{value}</p>
+    <div className="rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">
+      <p className="text-xs text-white/60">{label}</p>
+      <p className="mt-1 font-mono text-2xl font-bold tabular-nums">{value}</p>
     </div>
   );
+}
+
+function ago(unix: number) {
+  const s = Math.max(0, Math.floor(Date.now() / 1000 - unix));
+  if (s < 90) return `${s}s ago`;
+  if (s < 5400) return `${Math.round(s / 60)} min ago`;
+  if (s < 172800) return `${Math.round(s / 3600)} h ago`;
+  return `${Math.round(s / 86400)} d ago`;
 }

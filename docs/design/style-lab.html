@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>CrowdCampus Style Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  /* Layout: a control bar, then one "stage" that re-skins the same CrowdCampus components per style. */
+  :root {
+    --page: #f3f4f6;
+    --page-fg: #111827;
+    --page-muted: #5b6472;
+    --page-line: #dde1e7;
+    --page-chip: #ffffff;
+    --page-accent: #0e7c5a;
+    --font-ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --page: #0d1117; --page-fg: #e6e9ee; --page-muted: #98a2b1; --page-line: #262d38; --page-chip: #161b23; --page-accent: #2bb685; color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { --page: #0d1117; --page-fg: #e6e9ee; --page-muted: #98a2b1; --page-line: #262d38; --page-chip: #161b23; --page-accent: #2bb685; color-scheme: dark; }
+
+  * { box-sizing: border-box; }
+  body { background: var(--page); color: var(--page-fg); font-family: var(--font-ui); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 20px; }
+  h1.lab { font-family: var(--font-display); font-size: clamp(26px, 4vw, 36px); margin: 0; text-wrap: balance; }
+  .lede { margin: 6px 0 0; color: var(--page-muted); max-width: 64ch; line-height: 1.5; }
+
+  .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+  .seg { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 12px; background: var(--page-chip); border: 1px solid var(--page-line); }
+  .seg button { font: 600 13px/1 var(--font-ui); color: var(--page-muted); background: none; border: 0; padding: 9px 12px; border-radius: 9px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--page-accent); color: #fff; }
+  .seg button:focus-visible { outline: 2px solid var(--page-accent); outline-offset: 2px; }
+
+  .verdict { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .verdict div { background: var(--page-chip); border: 1px solid var(--page-line); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; line-height: 1.5; }
+  .verdict b { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--page-muted); margin-bottom: 4px; }
+
+  /* ------------------------------------------------------------ stage tokens per style */
+  .stage {
+    --bg: #fbfaf7; --surface: #ffffff; --fg: #0f1b2d; --muted: #5d6b7e; --line: #e3e7ee;
+    --accent: #0e7c5a; --accent-fg: #ffffff; --accent-soft: #e3f3ec; --violet: #6d3fc0; --amber: #b45309;
+    --radius: 14px; --radius-lg: 18px;
+    --raise: 0 0 0 1px var(--line);
+    --raise-sm: 0 0 0 1px var(--line);
+    --inset: inset 0 0 0 1px var(--line);
+    --press: inset 0 0 0 1px var(--line), inset 0 2px 4px rgb(0 0 0 / .08);
+    --btn-primary-bg: var(--accent); --btn-primary-shadow: none;
+    --card-bg: var(--surface); --blur: none; --stage-bg: var(--bg);
+    background: var(--stage-bg); color: var(--fg);
+    border-radius: 24px; padding: clamp(16px, 3vw, 28px); border: 1px solid var(--page-line);
+    transition: background .35s ease, color .35s ease;
+  }
+  .stage[data-mode="dark"] {
+    --bg: #0a1220; --surface: #111c2e; --fg: #e8edf4; --muted: #9aa7b8; --line: #243247;
+    --accent: #2bb685; --accent-fg: #05231a; --accent-soft: #0f3326; --violet: #b195ff; --amber: #f0a43a;
+  }
+
+  /* Neumorphism: one material, shapes pushed out of / pressed into it by paired light and dark shadows. */
+  .stage[data-style="neu"] {
+    --bg: #e4e8ee; --surface: #e4e8ee; --fg: #1e2a3a; --muted: #4f5d70; --line: transparent;
+    --accent: #0b7352; --accent-fg: #ffffff; --accent-soft: #d6e4dd;
+    --hi: #ffffff; --lo: #b8c0cc;
+    --raise: 9px 9px 18px var(--lo), -9px -9px 18px var(--hi);
+    --raise-sm: 5px 5px 10px var(--lo), -5px -5px 10px var(--hi);
+    --inset: inset 5px 5px 10px var(--lo), inset -5px -5px 10px var(--hi);
+    --press: inset 4px 4px 8px var(--lo), inset -4px -4px 8px var(--hi);
+    --btn-primary-shadow: 6px 6px 12px var(--lo), -6px -6px 12px var(--hi);
+    --radius: 18px; --radius-lg: 26px;
+  }
+  .stage[data-style="neu"][data-mode="dark"] {
+    --bg: #222934; --surface: #222934; --fg: #e6ebf2; --muted: #a8b3c2; --accent: #33c592; --accent-fg: #062418; --accent-soft: #1d3a31;
+    --hi: #2d3644; --lo: #171c24;
+  }
+
+  /* Claymorphism: puffy pastel objects with an inner highlight and a soft drop shadow. */
+  .stage[data-style="clay"] {
+    --bg: #f1ecff; --surface: #fffdfb; --fg: #2b2240; --muted: #5f5675; --line: transparent;
+    --accent: #2f9e74; --accent-fg: #ffffff; --accent-soft: #dff5ea; --violet: #7a4fd6; --amber: #c26a12;
+    --raise: 0 18px 30px -12px rgb(91 70 160 / .35), inset 0 -6px 12px rgb(91 70 160 / .12), inset 0 6px 10px rgb(255 255 255 / .9);
+    --raise-sm: 0 10px 18px -8px rgb(91 70 160 / .35), inset 0 -4px 8px rgb(91 70 160 / .12), inset 0 4px 6px rgb(255 255 255 / .9);
+    --inset: inset 0 4px 10px rgb(91 70 160 / .18);
+    --press: inset 0 6px 12px rgb(91 70 160 / .25);
+    --btn-primary-shadow: 0 14px 22px -10px rgb(47 158 116 / .7), inset 0 -5px 10px rgb(0 0 0 / .15), inset 0 5px 8px rgb(255 255 255 / .35);
+    --radius: 24px; --radius-lg: 32px;
+  }
+  .stage[data-style="clay"][data-mode="dark"] {
+    --bg: #1f1933; --surface: #2c2447; --fg: #f1ecff; --muted: #c1b6dc; --accent: #45c793; --accent-fg: #0b2a1e; --accent-soft: #23403a; --violet: #c2a6ff; --amber: #ffb45e;
+    --raise: 0 18px 30px -12px rgb(0 0 0 / .6), inset 0 -6px 12px rgb(0 0 0 / .25), inset 0 6px 10px rgb(255 255 255 / .08);
+    --raise-sm: 0 10px 18px -8px rgb(0 0 0 / .6), inset 0 -4px 8px rgb(0 0 0 / .25), inset 0 4px 6px rgb(255 255 255 / .08);
+    --inset: inset 0 4px 10px rgb(0 0 0 / .35);
+    --press: inset 0 6px 12px rgb(0 0 0 / .45);
+  }
+
+  /* Glassmorphism: frosted panels floating over a colourful backdrop. */
+  .stage[data-style="glass"] {
+    --surface: rgb(255 255 255 / .55); --fg: #10213a; --muted: #3d4d63; --line: rgb(255 255 255 / .7);
+    --accent: #0b7352; --accent-fg: #ffffff; --accent-soft: rgb(14 124 90 / .14);
+    --stage-bg: radial-gradient(circle at 15% 20%, #8ee0bf 0 18%, transparent 40%), radial-gradient(circle at 85% 15%, #9cc3ff 0 16%, transparent 42%), radial-gradient(circle at 70% 85%, #f5c27a 0 14%, transparent 40%), #e9eef5;
+    --raise: 0 10px 30px rgb(16 33 58 / .12), inset 0 0 0 1px var(--line);
+    --raise-sm: 0 4px 14px rgb(16 33 58 / .10), inset 0 0 0 1px var(--line);
+    --inset: inset 0 0 0 1px var(--line), inset 0 2px 6px rgb(16 33 58 / .08);
+    --press: inset 0 0 0 1px var(--line), inset 0 3px 8px rgb(16 33 58 / .15);
+    --blur: blur(14px) saturate(1.3);
+  }
+  .stage[data-style="glass"][data-mode="dark"] {
+    --surface: rgb(18 28 46 / .55); --fg: #eaf1fb; --muted: #b3c0d2; --line: rgb(255 255 255 / .12);
+    --accent: #3ccf9a; --accent-fg: #062418; --accent-soft: rgb(60 207 154 / .16);
+    --stage-bg: radial-gradient(circle at 15% 20%, #0f6b4e 0 18%, transparent 42%), radial-gradient(circle at 85% 15%, #23407a 0 16%, transparent 44%), radial-gradient(circle at 70% 85%, #6b4413 0 14%, transparent 40%), #0b1220;
+    --raise: 0 10px 30px rgb(0 0 0 / .4), inset 0 0 0 1px var(--line);
+    --raise-sm: 0 4px 14px rgb(0 0 0 / .35), inset 0 0 0 1px var(--line);
+  }
+
+  /* Skeuomorphism: real materials. Linen ground, paper cards with stitching, glossy gel buttons, a brushed-metal vault. */
+  .stage[data-style="skeuo"] {
+    --fg: #2f2418; --muted: #6a5640; --line: #c9b99f;
+    --accent: #2f8a4f; --accent-fg: #ffffff; --accent-soft: #e2efd9; --violet: #6b4aa0; --amber: #a2560c;
+    --stage-bg: repeating-linear-gradient(0deg, rgb(255 255 255 / .05) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgb(0 0 0 / .035) 0 1px, transparent 1px 3px), #d9cbb2;
+    --paper: linear-gradient(180deg, #fffdf7, #f1e9da);
+    --stitch: #b79f7c;
+    --metal: repeating-linear-gradient(90deg, rgb(255 255 255 / .18) 0 1px, rgb(0 0 0 / .05) 1px 2px, transparent 2px 4px), linear-gradient(180deg, #d9dde2, #aeb5bd);
+    --metal-fg: #23292f;
+    --raise: 0 1px 0 rgb(255 255 255 / .6) inset, 0 6px 14px rgb(60 40 20 / .35), 0 1px 2px rgb(60 40 20 / .4);
+    --raise-sm: 0 1px 0 rgb(255 255 255 / .7) inset, 0 2px 4px rgb(60 40 20 / .35);
+    --inset: inset 0 2px 5px rgb(60 40 20 / .45), 0 1px 0 rgb(255 255 255 / .6);
+    --press: inset 0 3px 7px rgb(0 0 0 / .45);
+    --radius: 10px; --radius-lg: 12px;
+  }
+  .stage[data-style="skeuo"][data-mode="dark"] {
+    --fg: #f3e8d6; --muted: #cdb89a; --line: #5a4330;
+    --accent: #3fae68; --accent-fg: #ffffff; --accent-soft: #29402c;
+    --stage-bg: repeating-radial-gradient(circle at 30% 40%, rgb(255 255 255 / .025) 0 1px, transparent 1px 4px), linear-gradient(180deg, #4a3222, #2e1f15);
+    --paper: linear-gradient(180deg, #5a3f2b, #47301f);
+    --stitch: #c9a77a;
+    --metal: repeating-linear-gradient(90deg, rgb(255 255 255 / .08) 0 1px, rgb(0 0 0 / .1) 1px 2px, transparent 2px 4px), linear-gradient(180deg, #5d646c, #3b4148);
+    --metal-fg: #eef1f4;
+    --raise: 0 1px 0 rgb(255 255 255 / .12) inset, 0 8px 18px rgb(0 0 0 / .55), 0 1px 2px rgb(0 0 0 / .6);
+    --raise-sm: 0 1px 0 rgb(255 255 255 / .15) inset, 0 2px 5px rgb(0 0 0 / .55);
+    --inset: inset 0 2px 6px rgb(0 0 0 / .7), 0 1px 0 rgb(255 255 255 / .08);
+  }
+  .stage[data-style="skeuo"] .surface { background: var(--paper); border: 1px solid var(--line); position: relative; }
+  .stage[data-style="skeuo"] .surface::after { content: ""; position: absolute; inset: 6px; border: 1.5px dashed var(--stitch); border-radius: calc(var(--radius-lg) - 4px); pointer-events: none; opacity: .8; }
+  .stage[data-style="skeuo"] .card .cover { position: relative; z-index: 1; margin: 10px 10px 0; border-radius: 6px; box-shadow: var(--inset); background: linear-gradient(135deg, #3d7a4f, #79b77f); }
+  .stage[data-style="skeuo"] .btn { background: linear-gradient(180deg, #fffaf0, #e6dac4); border: 1px solid #a9927098; text-shadow: 0 1px 0 rgb(255 255 255 / .8); color: #3a2c1c; position: relative; z-index: 1; }
+  .stage[data-style="skeuo"][data-mode="dark"] .btn { background: linear-gradient(180deg, #6b4c35, #4a3323); border-color: #2a1b11; color: #f3e8d6; text-shadow: 0 -1px 0 rgb(0 0 0 / .6); }
+  .stage[data-style="skeuo"] .btn.primary { background: linear-gradient(180deg, #6fd08f 0%, #3a9a5c 48%, #2b7d48 52%, #2f8a4f 100%); border: 1px solid #1f5c35; color: #fff; text-shadow: 0 -1px 0 rgb(0 0 0 / .35); }
+  .stage[data-style="skeuo"] .btn:active, .stage[data-style="skeuo"] .btn.is-on { background: linear-gradient(180deg, #d9cbb2, #efe5d3); }
+  .stage[data-style="skeuo"][data-mode="dark"] .btn:active, .stage[data-style="skeuo"][data-mode="dark"] .btn.is-on { background: linear-gradient(180deg, #3a271a, #553b28); }
+  .stage[data-style="skeuo"] .btn.primary:active, .stage[data-style="skeuo"] .btn.primary.is-on { background: linear-gradient(180deg, #2b7d48, #3a9a5c); }
+  .stage[data-style="skeuo"] .logo { background: linear-gradient(180deg, #6fd08f, #2b7d48); border: 1px solid #1f5c35; }
+  .stage[data-style="skeuo"] h2, .stage[data-style="skeuo"] .brand, .stage[data-style="skeuo"] .card h3 { text-shadow: 0 1px 0 rgb(255 255 255 / .55); }
+  .stage[data-style="skeuo"][data-mode="dark"] h2, .stage[data-style="skeuo"][data-mode="dark"] .brand, .stage[data-style="skeuo"][data-mode="dark"] .card h3 { text-shadow: 0 -1px 0 rgb(0 0 0 / .6); }
+  .stage[data-style="skeuo"] .stat { background: linear-gradient(180deg, rgb(0 0 0 / .05), rgb(255 255 255 / .2)); position: relative; z-index: 1; }
+  .stage[data-style="skeuo"] .track { background: linear-gradient(180deg, #6b5a44, #8a7860); }
+  .stage[data-style="skeuo"] .fill { background: linear-gradient(180deg, #8fe0a8, #3a9a5c 55%, #2b7d48); box-shadow: 0 1px 0 rgb(255 255 255 / .4) inset; }
+  .stage[data-style="skeuo"] .field input { background: #fffdf8; border: 1px solid #a99270; position: relative; z-index: 1; }
+  .stage[data-style="skeuo"][data-mode="dark"] .field input { background: #2a1c12; border-color: #1a110a; }
+  .stage[data-style="skeuo"] .badge { position: relative; z-index: 1; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); }
+  /* The escrow panel becomes a riveted, brushed-metal vault door. */
+  .stage[data-style="skeuo"] .panel.vault { background: var(--metal); color: var(--metal-fg); border: 1px solid #6f777f; }
+  .stage[data-style="skeuo"] .panel.vault::after { inset: 8px; border: 0; background: radial-gradient(circle, #f4f6f8 0 2px, #6f777f 2.5px 3.5px, transparent 4px) top left / 14px 14px no-repeat, radial-gradient(circle, #f4f6f8 0 2px, #6f777f 2.5px 3.5px, transparent 4px) top right / 14px 14px no-repeat, radial-gradient(circle, #f4f6f8 0 2px, #6f777f 2.5px 3.5px, transparent 4px) bottom left / 14px 14px no-repeat, radial-gradient(circle, #f4f6f8 0 2px, #6f777f 2.5px 3.5px, transparent 4px) bottom right / 14px 14px no-repeat; opacity: 1; }
+  .stage[data-style="skeuo"] .panel.vault dt { color: color-mix(in srgb, var(--metal-fg) 70%, transparent); }
+  .stage[data-style="skeuo"] .panel.vault h4 { text-shadow: 0 1px 0 rgb(255 255 255 / .5); letter-spacing: .04em; text-transform: uppercase; font-size: 12.5px; }
+  .stage[data-style="skeuo"][data-mode="dark"] .panel.vault h4 { text-shadow: 0 -1px 0 rgb(0 0 0 / .6); }
+  .stage[data-style="skeuo"] .tranche { background: rgb(0 0 0 / .12); color: var(--metal-fg); }
+  .stage[data-style="skeuo"] .tranche.done { background: linear-gradient(180deg, #6fd08f, #2b7d48); color: #fff; text-shadow: 0 -1px 0 rgb(0 0 0 / .35); }
+  .stage[data-style="skeuo"] .switch { background: linear-gradient(180deg, #7d6a52, #a8957a); }
+  .stage[data-style="skeuo"] .switch[aria-checked="true"] { background: linear-gradient(180deg, #2b7d48, #5cc07f); }
+  .stage[data-style="skeuo"] .switch span { background: linear-gradient(180deg, #ffffff, #dcd4c6); }
+  .stage[data-style="skeuo"] .switch[aria-checked="true"] span { background: linear-gradient(180deg, #ffffff, #dcd4c6); }
+  .stage[data-style="skeuo"] .panel > *, .stage[data-style="skeuo"] .nav > *, .stage[data-style="skeuo"] .card-body { position: relative; z-index: 1; }
+
+  /* ------------------------------------------------------------ components */
+  .stage * { transition: box-shadow .18s ease, background .3s ease, color .3s ease, transform .12s ease; }
+  .surface { background: var(--surface); box-shadow: var(--raise); border-radius: var(--radius-lg); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+  .nav { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: var(--radius); }
+  .brand { display: flex; gap: 10px; align-items: center; font: 700 18px var(--font-display); }
+  .logo { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--accent); color: var(--accent-fg); box-shadow: var(--raise-sm); }
+  .navlinks { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; color: var(--muted); }
+  .navlinks span { padding: 8px 10px; }
+
+  .btn { font: 600 14px/1 var(--font-ui); border: 0; cursor: pointer; padding: 12px 18px; border-radius: var(--radius); color: var(--fg); background: var(--surface); box-shadow: var(--raise-sm); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+  .btn.primary { background: var(--accent); color: var(--accent-fg); box-shadow: var(--btn-primary-shadow, var(--raise-sm)); }
+  .btn:active, .btn.is-on { box-shadow: var(--press); transform: translateY(1px); }
+  .btn:focus-visible, .switch:focus-visible, .field input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 22px; align-items: center; margin-top: 22px; }
+  .eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .hero h2 { font: 700 clamp(30px, 4.6vw, 46px)/1.05 var(--font-display); margin: 10px 0 12px; text-wrap: balance; }
+  .hero p { color: var(--muted); line-height: 1.55; margin: 0 0 18px; max-width: 46ch; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 16px; border-radius: var(--radius-lg); }
+  .stat { padding: 12px 14px; border-radius: var(--radius); box-shadow: var(--inset); }
+  .stat small { color: var(--muted); font-size: 12px; }
+  .stat strong { display: block; font: 700 22px var(--font-display); font-variant-numeric: tabular-nums; margin-top: 4px; }
+
+  .grid { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 18px; margin-top: 22px; align-items: start; }
+  .card { padding: 0; overflow: hidden; }
+  .cover { height: 118px; display: grid; place-items: center; background: linear-gradient(135deg, #1f6b52, #4aa88a); color: #fff; font-size: 34px; }
+  .stage[data-style="neu"] .cover { margin: 14px 14px 0; border-radius: var(--radius); box-shadow: var(--inset); background: linear-gradient(135deg, #2b8a68, #5cb999); }
+  .card-body { padding: 16px; display: grid; gap: 10px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge { font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .badge.live { background: transparent; box-shadow: var(--raise-sm); color: var(--accent); }
+  .card h3 { font: 700 18px/1.25 var(--font-display); margin: 0; }
+  .card p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+
+  .track { height: 12px; border-radius: 999px; box-shadow: var(--inset); background: color-mix(in srgb, var(--surface) 85%, var(--fg) 4%); padding: 2px; }
+  .fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 70%, #ffffff)); width: 0; transition: width 1.1s cubic-bezier(.2,.8,.2,1); }
+  .meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .meta b { color: var(--fg); }
+
+  .panel { padding: 18px; display: grid; gap: 12px; }
+  .panel h4 { margin: 0; font-size: 14px; display: flex; gap: 8px; align-items: center; }
+  dl { margin: 0; display: grid; gap: 9px; font-size: 13.5px; }
+  dl div { display: flex; justify-content: space-between; gap: 10px; }
+  dt { color: var(--muted); }
+  dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .mono { font-family: var(--font-mono); font-size: 12.5px; }
+  .tranches { display: grid; grid-template-columns: 60fr 40fr; gap: 6px; }
+  .tranche { height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 12px; font-weight: 700; box-shadow: var(--inset); color: var(--muted); }
+  .tranche.done { background: var(--accent); color: var(--accent-fg); box-shadow: var(--raise-sm); }
+
+  .field { display: flex; gap: 10px; align-items: stretch; }
+  .field input { flex: 1; min-width: 0; font: 600 15px var(--font-ui); color: var(--fg); background: transparent; border: 0; border-radius: var(--radius); padding: 12px 14px; box-shadow: var(--inset); font-variant-numeric: tabular-nums; }
+  .votes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .switchrow { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; color: var(--muted); }
+  .switch { width: 54px; height: 30px; border-radius: 999px; border: 0; padding: 3px; box-shadow: var(--inset); background: transparent; cursor: pointer; display: flex; }
+  .switch span { width: 24px; height: 24px; border-radius: 50%; background: var(--surface); box-shadow: var(--raise-sm); transition: transform .2s ease, background .2s ease; }
+  .switch[aria-checked="true"] span { transform: translateX(24px); background: var(--accent); }
+  .note { font-size: 12.5px; color: var(--muted); line-height: 1.45; margin: 0; }
+
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } .grid > :first-child { grid-column: 1 / -1; } }
+  @media (max-width: 640px) { .hero, .grid { grid-template-columns: 1fr; } .stats { grid-template-columns: 1fr; } .navlinks span.hide-sm { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .stage *, .fill { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1 class="lab">CrowdCampus Style Lab</h1>
+    <p class="lede">The same CrowdCampus pieces in five looks. Switch styles and light/dark, then press the buttons, type in the amount, and flip the switch to feel each one. Neumorphism is the soft “pressed out of one material” look.</p>
+  </header>
+
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Style">
+      <button id="s-flat" data-style="flat" aria-pressed="false">Current (flat)</button>
+      <button id="s-neu" data-style="neu" aria-pressed="true">Neumorphism</button>
+      <button id="s-clay" data-style="clay" aria-pressed="false">Claymorphism</button>
+      <button id="s-glass" data-style="glass" aria-pressed="false">Glassmorphism</button>
+      <button id="s-skeuo" data-style="skeuo" aria-pressed="false">Skeuomorphism</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="m-light" data-mode="light" aria-pressed="true">Light</button>
+      <button id="m-dark" data-mode="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+
+  <section class="stage" id="stage" data-style="neu" data-mode="light" aria-label="Style preview">
+    <nav class="surface nav">
+      <div class="brand"><span class="logo" aria-hidden="true">🎓</span>CrowdCampus</div>
+      <div class="navlinks"><span>Explore</span><span class="hide-sm">Launch a project</span><button class="btn primary" id="connect">Connect wallet</button></div>
+    </nav>
+
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Turning campus ideas into reality</div>
+        <h2>Great Ideas Deserve a Chance.</h2>
+        <p>Crowdfunding for student projects where the money sits in escrow on Solana and is released one milestone at a time, only when backers approve the work.</p>
+        <div class="row"><button class="btn primary">Explore projects →</button><button class="btn">Launch your project</button></div>
+      </div>
+      <div class="surface stats" aria-label="Live platform stats">
+        <div class="stat"><small>Raised in escrow</small><strong>900</strong></div>
+        <div class="stat"><small>Projects</small><strong>3</strong></div>
+        <div class="stat"><small>Backers</small><strong>6</strong></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <article class="surface card">
+        <div class="cover" aria-hidden="true">🌱</div>
+        <div class="card-body">
+          <div class="badges"><span class="badge">Funding</span><span class="badge live">● Live on devnet</span></div>
+          <h3>Solar Drip Irrigation for Campus Farms</h3>
+          <p>Low-cost solar pumps and drip lines so the agric faculty farm can grow through the dry season.</p>
+          <div class="track"><div class="fill" style="--to:62%"></div></div>
+          <div class="meta"><span><b>310</b> / 500 Demo USD</span><span>62% · 6 days left</span></div>
+        </div>
+      </article>
+
+      <div class="surface panel vault">
+        <h4>🔒 Escrow panel · on-chain</h4>
+        <div class="tranches" aria-label="Milestone tranches"><div class="tranche done">60% released</div><div class="tranche">40% locked</div></div>
+        <dl>
+          <div><dt>Vault</dt><dd class="mono">8jiP…Q4Sq</dd></div>
+          <div><dt>Held in escrow</dt><dd>124 Demo USD</dd></div>
+          <div><dt>Released to team</dt><dd>186 Demo USD</dd></div>
+          <div><dt>Metadata hash</dt><dd class="mono">940a4d4bb3…</dd></div>
+        </dl>
+      </div>
+
+      <div class="surface panel">
+        <h4>Back this project</h4>
+        <label class="field" for="amt"><input id="amt" type="number" value="25" min="1" aria-label="Amount in Demo USD"><button class="btn primary" id="fund">Fund</button></label>
+        <p class="note" id="fundnote">Minimum 1 Demo USD. Refundable if the project fails.</p>
+        <div class="votes"><button class="btn" id="approve" aria-pressed="false">Approve</button><button class="btn" id="reject" aria-pressed="false">Reject</button></div>
+        <div class="switchrow"><span>Cursor crew</span><button class="switch" id="crew" role="switch" aria-checked="true" aria-label="Cursor crew"><span></span></button></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="verdict" id="verdict" aria-live="polite"></div>
+</div>
+
+<script>
+  const stage = document.getElementById("stage");
+  const VERDICTS = {
+    flat: [
+      ["What it is", "Today's site: clean surfaces separated by hairline borders."],
+      ["Strengths", "Highest readability and contrast; fastest to build; scales to dense pages."],
+      ["Weakness", "Looks like many other startup sites. Least memorable of the four."],
+    ],
+    neu: [
+      ["What it is", "Everything is moulded from one soft material: raised buttons, pressed-in inputs and progress tracks."],
+      ["Strengths", "Very tactile; the pressed-in progress track and the escrow tranches read like a physical vault. Distinctive for a Solana project."],
+      ["Watch out", "Low contrast is its known weakness. Keep text dark, the accent strong, and use it on key panels rather than every element."],
+    ],
+    clay: [
+      ["What it is", "Puffy, toy-like objects with an inner highlight and a soft drop shadow."],
+      ["Strengths", "Friendly and youthful, which suits a student audience. Good contrast."],
+      ["Watch out", "Can read as playful rather than trustworthy, which matters when you're holding people's money."],
+    ],
+    skeuo: [
+      ["What it is", "Real materials: paper cards with stitching on linen, glossy gel buttons, and a riveted brushed-metal vault for the escrow."],
+      ["Strengths", "Tells the escrow story literally: the money sits in a vault. Instantly memorable on a demo stage, and contrast stays strong."],
+      ["Watch out", "Can feel retro (think iPhone 2010). Heavy textures everywhere get busy; it works best for one or two hero pieces."],
+    ],
+    glass: [
+      ["What it is", "Frosted panels floating over colourful light."],
+      ["Strengths", "Feels the most “web3” and modern; looks great in screenshots and demos."],
+      ["Watch out", "Blur is heavier on cheap phones, and text over busy backgrounds needs care."],
+    ],
+  };
+
+  function render() {
+    const s = stage.dataset.style;
+    document.getElementById("verdict").innerHTML = VERDICTS[s]
+      .map(([k, v]) => `<div><b>${k}</b>${v}</div>`).join("");
+  }
+  function setPressed(groupSel, attr, value) {
+    document.querySelectorAll(groupSel).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset[attr] === value)));
+  }
+
+  document.querySelectorAll("[data-style]").forEach((b) => b.addEventListener("click", () => {
+    if (b === stage) return;
+    stage.dataset.style = b.dataset.style;
+    setPressed(".bar [data-style]", "style", b.dataset.style);
+    render();
+    replayFill();
+  }));
+  document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => {
+    if (b === stage) return;
+    stage.dataset.mode = b.dataset.mode;
+    setPressed(".bar [data-mode]", "mode", b.dataset.mode);
+  }));
+
+  // Start in the viewer's own light/dark mode.
+  const root = document.documentElement.dataset.theme;
+  const dark = root ? root === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  stage.dataset.mode = dark ? "dark" : "light";
+  setPressed(".bar [data-mode]", "mode", stage.dataset.mode);
+
+  function replayFill() {
+    document.querySelectorAll(".fill").forEach((f) => {
+      f.style.width = "0";
+      requestAnimationFrame(() => requestAnimationFrame(() => (f.style.width = getComputedStyle(f).getPropertyValue("--to"))));
+    });
+  }
+
+  // Interactions so each style can be felt.
+  const approve = document.getElementById("approve"), reject = document.getElementById("reject");
+  approve.addEventListener("click", () => { approve.classList.toggle("is-on"); reject.classList.remove("is-on"); approve.setAttribute("aria-pressed", approve.classList.contains("is-on")); reject.setAttribute("aria-pressed", "false"); });
+  reject.addEventListener("click", () => { reject.classList.toggle("is-on"); approve.classList.remove("is-on"); reject.setAttribute("aria-pressed", reject.classList.contains("is-on")); approve.setAttribute("aria-pressed", "false"); });
+  const crew = document.getElementById("crew");
+  crew.addEventListener("click", () => crew.setAttribute("aria-checked", String(crew.getAttribute("aria-checked") !== "true")));
+  document.getElementById("fund").addEventListener("click", () => {
+    const v = Number(document.getElementById("amt").value) || 0;
+    document.getElementById("fundnote").textContent = v >= 1 ? `Preview only: this would send ${v} Demo USD into escrow.` : "Enter at least 1 Demo USD.";
+  });
+  document.getElementById("connect").addEventListener("click", (e) => e.currentTarget.classList.toggle("is-on"));
+
+  render();
+  replayFill();
+</script>
+
+</html>
