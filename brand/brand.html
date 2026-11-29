@@ -1,0 +1,119 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box} html,body{margin:0}
+body{font-family:"Noto Sans",system-ui,sans-serif;overflow:hidden}
+.serif{font-family:"Noto Serif",Georgia,serif}
+/* lockups (transparent) */
+.lockup{display:flex;align-items:center;gap:44px;padding:40px 60px;width:1600px;height:400px}
+.lockup .ic{width:300px;height:300px;flex:none}
+.lockup .word{font-family:"Noto Serif",Georgia,serif;font-weight:700;font-size:168px;letter-spacing:-4px;line-height:1}
+.dark .word{color:#f3f0ff} .light .word{color:#0f1b2d}
+.word b{background:linear-gradient(90deg,#9945FF,#14F195);-webkit-background-clip:text;color:transparent;font-weight:700}
+/* banners */
+.banner{position:relative;color:#f3f0ff;background:
+ radial-gradient(60% 90% at 0% 0%,rgba(153,69,255,.38),transparent 60%),
+ radial-gradient(55% 80% at 100% 100%,rgba(20,241,149,.22),transparent 60%),
+ linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/var(--grid) var(--grid),
+ linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/var(--grid) var(--grid),#0b0a16;
+ display:flex;align-items:center;justify-content:space-between}
+.copy{display:flex;flex-direction:column}
+.brandrow{display:flex;align-items:center}
+.brandrow .ic{flex:none}
+.brandrow .name{font-family:"Noto Serif",Georgia,serif;font-weight:700;letter-spacing:-.02em}
+.tag{font-family:"Noto Serif",Georgia,serif;background:linear-gradient(90deg,#fff 25%,#c49bff 65%,#14f195);-webkit-background-clip:text;color:transparent;margin:0}
+.sub{color:#c9c3e6;margin:0}
+.pill{display:inline-flex;align-items:center;gap:.5em;font-weight:700;color:#14f195;background:rgba(20,241,149,.1);border:1px solid rgba(20,241,149,.35);border-radius:999px;width:fit-content}
+.dot{width:.55em;height:.55em;border-radius:50%;background:#14f195;box-shadow:0 0 .6em #14f195}
+.viz{position:relative;display:flex;flex-direction:column;justify-content:center}
+.vault{border-radius:var(--r);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(0,0,0,.45);display:flex;flex-direction:column}
+.vhead{display:flex;justify-content:space-between;align-items:center;color:#c9c3e6;font-weight:600}
+.vhead .amt{font-family:"Noto Sans Mono",monospace;color:#fff;font-weight:700}
+.tr{display:flex;justify-content:space-between;align-items:center;border-radius:calc(var(--r)*.55);border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04)}
+.tr .l{font-weight:600}.tr .l span{color:#8f88b2;font-weight:500}
+.tr .v{font-family:"Noto Sans Mono",monospace;display:flex;align-items:center;gap:.45em}
+.tr.done{background:linear-gradient(90deg,rgba(153,69,255,.35),rgba(20,241,149,.3));border-color:rgba(20,241,149,.45)}
+.tr.vote{border-color:rgba(196,155,255,.7);box-shadow:0 0 0 1px rgba(196,155,255,.3),0 0 30px rgba(153,69,255,.25)}
+.cur{position:absolute;display:flex;align-items:flex-start;gap:2px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+.cur span{color:#fff;font-weight:700;border-radius:6px 6px 6px 2px;white-space:nowrap}
+</style></head><body>
+<div id="root"></div>
+<script>
+const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9945FF"/><stop offset=".55" stop-color="#6E5BF5"/><stop offset="1" stop-color="#14F195"/>
+    </linearGradient>
+    <radialGradient id="shine" cx=".3" cy=".2" r=".9">
+      <stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#shine)"/>
+    <g fill="none" stroke-linecap="round" stroke-width="40">
+      <path d="M356.9 189.2 A128 128 0 0 0 133.0 232.7" stroke="#ffffff"/>
+      <path d="M128.0 268.0 A128 128 0 0 0 224.2 392.0" stroke="#ffffff" stroke-opacity=".82"/>
+      <path d="M259.6 396.0 A128 128 0 0 0 356.9 346.8" stroke="#ffffff" stroke-opacity=".62"/>
+    </g>
+    <path d="M256 214 L330 246 L256 278 L182 246 Z" fill="#ffffff"/>
+    <path d="M214 262 V292 C214 310 298 310 298 292 V262 L256 280 Z" fill="#ffffff" opacity=".92"/>
+    <path d="M318 251 V296" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="318" cy="302" r="9" fill="#14F195"/>
+</svg>
+`, MARK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgm" gradientUnits="userSpaceOnUse" x1="120" y1="120" x2="400" y2="420">
+      <stop offset="0" stop-color="#9945FF"/><stop offset=".55" stop-color="#6E5BF5"/><stop offset="1" stop-color="#14F195"/>
+    </linearGradient>
+    <radialGradient id="shinem" cx=".3" cy=".2" r=".9">
+      <stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  
+    <g fill="none" stroke-linecap="round" stroke-width="40">
+      <path d="M356.9 189.2 A128 128 0 0 0 133.0 232.7" stroke="url(#bgm)"/>
+      <path d="M128.0 268.0 A128 128 0 0 0 224.2 392.0" stroke="url(#bgm)" stroke-opacity=".82"/>
+      <path d="M259.6 396.0 A128 128 0 0 0 356.9 346.8" stroke="url(#bgm)" stroke-opacity=".62"/>
+    </g>
+    <path d="M256 214 L330 246 L256 278 L182 246 Z" fill="url(#bgm)"/>
+    <path d="M214 262 V292 C214 310 298 310 298 292 V262 L256 280 Z" fill="url(#bgm)" opacity=".92"/>
+    <path d="M318 251 V296" stroke="url(#bgm)" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="318" cy="302" r="9" fill="#14F195"/>
+</svg>
+`;
+const q = new URLSearchParams(location.search), mode = q.get("mode");
+const root = document.getElementById("root");
+const arrow = (c, s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M4 2.5 20 10l-7 2-3 7.5z" fill="${c}" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+const lock = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>`;
+const check = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#14F195" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>`;
+function lockup(theme){
+  document.body.style.background = "transparent";
+  root.innerHTML = `<div class="lockup ${theme}"><div class="ic">${ICON}</div><div class="word">Crowd<b>Campus</b></div></div>`;
+}
+function banner(W, H, k){
+  // k scales everything; layout: copy left, vault right.
+  document.body.style.width = W+"px"; document.body.style.height = H+"px";
+  const pad = 90*k;
+  root.innerHTML = `<div class="banner" style="--grid:${56*k}px;--r:${26*k}px;width:${W}px;height:${H}px;padding:0 ${pad}px">
+    <div class="copy" style="gap:${22*k}px;max-width:${W*0.5}px">
+      <div class="brandrow" style="gap:${26*k}px"><div class="ic" style="width:${124*k}px;height:${124*k}px">${ICON}</div>
+        <div class="name" style="font-size:${92*k}px">CrowdCampus</div></div>
+      <p class="tag" style="font-size:${54*k}px;line-height:1.1">Great ideas deserve a chance.</p>
+      <p class="sub" style="font-size:${27*k}px;line-height:1.45">Student crowdfunding with on-chain milestone escrow.<br>Backers vote. Approved work unlocks funds.</p>
+      <div class="pill" style="font-size:${22*k}px;padding:${10*k}px ${20*k}px;margin-top:${8*k}px"><span class="dot"></span>Live on Solana devnet</div>
+    </div>
+    <div class="viz" style="width:${W*0.36}px;height:${H}px">
+      <div class="vault" style="padding:${30*k}px;gap:${14*k}px">
+        <div class="vhead" style="font-size:${24*k}px"><span>🔒 Escrow vault</span><span class="amt" style="font-size:${34*k}px">500</span></div>
+        <div class="tr done" style="padding:${18*k}px ${22*k}px;font-size:${23*k}px"><span class="l">Milestone 1 <span>· 50%</span></span><span class="v">${check(26*k)}Released</span></div>
+        <div class="tr vote" style="padding:${18*k}px ${22*k}px;font-size:${23*k}px"><span class="l">Milestone 2 <span>· 30%</span></span><span class="v" style="color:#c49bff">Voting 82%</span></div>
+        <div class="tr" style="padding:${18*k}px ${22*k}px;font-size:${23*k}px"><span class="l">Milestone 3 <span>· 20%</span></span><span class="v" style="color:#8f88b2">${lock(24*k)}Locked</span></div>
+      </div>
+      <div class="cur" style="left:${-40*k}px;top:${H*0.5 - 210*k}px">${arrow("#9945FF",34*k)}<span style="background:#9945FF;font-size:${16*k}px;padding:${3*k}px ${9*k}px;margin-top:${22*k}px">Aisha · FUTMinna</span></div>
+      <div class="cur" style="right:${-30*k}px;top:${H*0.5 + 150*k}px">${arrow("#14b981",34*k)}<span style="background:#0e9f6e;font-size:${16*k}px;padding:${3*k}px ${9*k}px;margin-top:${22*k}px">backer</span></div>
+      <div class="cur" style="right:${70*k}px;top:${H*0.5 - 250*k}px">${arrow("#1d8bf1",30*k)}<span style="background:#1d6fe0;font-size:${15*k}px;padding:${3*k}px ${9*k}px;margin-top:${20*k}px">Tunde · UNILAG</span></div>
+    </div>
+  </div>`;
+}
+if (mode === "lockup-dark") lockup("dark");
+else if (mode === "lockup-light") lockup("light");
+else { const W = +q.get("w"), H = +q.get("h"), k = +q.get("k"); banner(W, H, k); }
+</script></body></html>
