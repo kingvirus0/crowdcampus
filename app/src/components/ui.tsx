@@ -102,8 +102,28 @@ export const CATEGORY_ICON: Record<Category, LucideIcon> = {
   Creative: Palette,
 };
 
-export function Cover({ hue, category, className = "" }: { hue: number; category: Category; className?: string }) {
+export function Cover({
+  hue,
+  category,
+  image,
+  alt = "",
+  className = "",
+}: {
+  hue: number;
+  category: Category;
+  image?: string;
+  alt?: string;
+  className?: string;
+}) {
   const Icon = CATEGORY_ICON[category];
+  if (image) {
+    return (
+      <div className={`relative overflow-hidden bg-line ${className}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={image} alt={alt} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+      </div>
+    );
+  }
   return (
     <div
       className={`relative flex items-center justify-center overflow-hidden ${className}`}

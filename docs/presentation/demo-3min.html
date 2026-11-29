@@ -2,135 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>CrowdCampus: 3-Minute Demo Script</title>
+<title>CrowdCampus: 3-Minute Demo</title>
 <style>
-  @page { size: A4; margin: 16mm 16mm 16mm 16mm; }
-  :root { --ink:#0f1b2d; --soft:#3b4a5f; --muted:#6b7789; --line:#e3e7ee; --brand:#0e7c5a; --brand-soft:#e3f3ec; --amber:#b45309; --amber-soft:#fef3c7; --violet:#6d3fc0; --violet-soft:#efe8fb; }
-  * { box-sizing: border-box; }
-  body { margin:0; color:var(--ink); font:10pt/1.45 "Noto Sans","Segoe UI",Roboto,Arial,sans-serif; }
-  h1,h2,h3 { font-family:"Noto Serif",Georgia,serif; }
-  h1 { font-size:24pt; margin:0 0 4pt; line-height:1.1; }
-  h2 { font-size:14pt; margin:14pt 0 6pt; }
-  p { margin:0 0 6pt; }
-  ul { margin:0 0 6pt; padding-left:14pt; }
-  li { margin-bottom:2pt; }
-  .kicker { font-size:8pt; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--brand); }
-  .lead { color:var(--soft); font-size:11pt; }
-  .page { break-after:page; }
-  .page:last-child { break-after:auto; }
-  table { width:100%; border-collapse:collapse; }
-  .script td { vertical-align:top; padding:7pt 8pt; border-bottom:1px solid var(--line); }
-  .script tr { break-inside:avoid; }
-  .time { width:58pt; font-weight:700; white-space:nowrap; }
-  .time small { display:block; font-weight:400; color:var(--muted); font-size:8pt; }
-  .do { width:42%; color:var(--soft); }
-  .do b { color:var(--ink); }
-  .say { font-style:italic; }
-  .say::before { content:"“"; } .say::after { content:"”"; }
-  .tag { display:inline-block; font-size:7.5pt; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:1pt 5pt; border-radius:8pt; margin-right:4pt; }
-  .wow { background:var(--violet-soft); color:var(--violet); }
-  .chain { background:var(--brand-soft); color:var(--brand); }
-  .box { border:1px solid var(--line); border-radius:7pt; padding:8pt 10pt; margin:0 0 8pt; break-inside:avoid; }
-  .warn { border-left:3pt solid var(--amber); background:var(--amber-soft); border-radius:0 6pt 6pt 0; padding:7pt 10pt; margin:6pt 0; break-inside:avoid; }
-  .good { border-left:3pt solid var(--brand); background:var(--brand-soft); border-radius:0 6pt 6pt 0; padding:7pt 10pt; margin:6pt 0; break-inside:avoid; }
-  .grid { display:grid; grid-template-columns:1fr 1fr; gap:8pt; }
-  code { font-family:"Noto Sans Mono","DejaVu Sans Mono",monospace; font-size:8.3pt; }
-  .check li { list-style:none; margin-left:-14pt; }
-  .check li::before { content:"☐  "; }
-  .qa p.q { font-weight:700; margin:0 0 1pt; }
-  .page + .page { font-size:9.4pt; }
-  .page + .page h2 { margin:10pt 0 5pt; }
-  .page + .page .box { padding:6pt 9pt; margin-bottom:6pt; }
-  .page + .page .grid { gap:6pt; }
+  @page { size: A4; margin: 17mm 18mm; }
+  body { margin: 0; color: #0f1b2d; font: 11.5pt/1.6 "Noto Serif", Georgia, serif; }
+  .kicker { font: 700 8.5pt/1 "Noto Sans", Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #0e7c5a; }
+  h1 { font-size: 22pt; margin: 4pt 0 10pt; }
+  p { margin: 0; text-align: justify; hyphens: auto; }
+  .cue { font: italic 10.5pt/1 "Noto Sans", Arial, sans-serif; color: #6b7789; }
+  .foot { margin-top: 18pt; font: 9pt/1.5 "Noto Sans", Arial, sans-serif; color: #6b7789; }
 </style>
 </head>
 <body>
-
-<section class="page">
-  <div class="kicker">Demo script · 3 minutes max</div>
+  <div class="kicker">Demo script · about 3 minutes, read aloud</div>
   <h1>CrowdCampus</h1>
-  <p class="lead">Student crowdfunding where the money waits in a Solana escrow and is released one milestone at a time, only when backers approve the work.</p>
-
-  <div class="good"><b>The one line to land:</b> “Backers don't have to trust the students or us. The money sits in a Solana program that only pays out for proven work, and refunds what's left if a project fails.”</div>
-
-  <h2>The run of show</h2>
-  <table class="script">
-    <tr>
-      <td class="time">0:00<small>20 s</small></td>
-      <td class="do"><b>Landing page, fresh load.</b> Let the cursor crew build the page. Point at the 3D vault.</td>
-      <td><span class="say">Every campus has great ideas that die for lack of a few hundred dollars. People would give, but once you send money you can't see where it goes. CrowdCampus fixes that with milestone escrow on Solana.</span></td>
-    </tr>
-    <tr>
-      <td class="time">0:20<small>35 s</small></td>
-      <td class="do"><span class="tag wow">wow</span><b>Scroll to “See the escrow work”.</b> Close funding (goal met) → Submit evidence → Approve as Ada and You → Count → Release. Watch the tranche leave the vault.</td>
-      <td><span class="say">Here's the rule in action. The team posts proof, backers vote by stake, and only this milestone's 50% leaves the vault. Reject it twice and everyone gets refunded pro-rata.</span></td>
-    </tr>
-    <tr>
-      <td class="time">0:55<small>40 s</small></td>
-      <td class="do"><span class="tag chain">on-chain</span><b>Connect wallet → Sign in</b> (Phantom on devnet). Open <b>Solar Drip Irrigation</b> → <b>Fund 25</b> → approve in Phantom → click the Explorer link.</td>
-      <td><span class="say">That was a simulation. This is real: I sign in with my wallet, no password, then fund a live project. That's a real Solana transaction you can open on Explorer, and the money is now in the project's vault, not in the students' wallet.</span></td>
-    </tr>
-    <tr>
-      <td class="time">1:35<small>25 s</small></td>
-      <td class="do"><span class="tag chain">proof</span><b>Back to the landing page → “Live on Solana devnet”.</b> Point at your transaction at the top of the feed, then at the program link.</td>
-      <td><span class="say">Every deposit, vote, release and refund is public. We ran two full lifecycles on devnet: one project completed and paid out 300 of 300; one failed and refunded 16.5, 16.5 and 17, draining the vault to exactly zero.</span></td>
-    </tr>
-    <tr>
-      <td class="time">2:00<small>25 s</small></td>
-      <td class="do"><b>Launch a project.</b> Click through the wizard quickly; stop on Review and point at the metadata hash.</td>
-      <td><span class="say">Students split their goal into milestones. When they publish, this fingerprint of the description goes on-chain, so the page can't be quietly edited after people have given money.</span></td>
-    </tr>
-    <tr>
-      <td class="time">2:25<small>20 s</small></td>
-      <td class="do"><span class="tag wow">wow</span><b>Open Appearance</b> → Solana theme → Skeuomorphism → close → click <b>Explore</b> and let the crew rebuild the page.</td>
-      <td><span class="say">It's built for students, so it should feel like theirs: themes, and a crew of campus cursors that builds every page as you browse.</span></td>
-    </tr>
-    <tr>
-      <td class="time">2:45<small>15 s</small></td>
-      <td class="do"><b>Close.</b> Stay on the Explore page.</td>
-      <td><span class="say">CrowdCampus: great ideas deserve a chance, and backers deserve proof. Next: student verification by university email, fiat on-ramps, and an audit before real USDC. Thank you.</span></td>
-    </tr>
-  </table>
-</section>
-
-<section class="page">
-  <h2 style="margin-top:0">Before you present (10 minutes)</h2>
-  <ul class="check">
-    <li>Start the site from <code>crowdcampus/app</code>: <code>npm run build</code> then <code>npm start</code>. Open <code>localhost:3001</code>.</li>
-    <li>Phantom: Settings → Developer settings → Testnet mode on → network <b>Devnet</b>.</li>
-    <li>Fund your Phantom wallet beforehand: <code>npm run devnet:faucet -- &lt;your-address&gt;</code> (500 Demo USD + 0.2 SOL). The site's “Get test tokens” button works too.</li>
-    <li>Sign in once to check it works, then sign out so you can show it live.</li>
-    <li>Appearance panel: set <b>Build animation: Every page</b> and pick your starting theme (Light reads best on projectors).</li>
-    <li>Open in tabs: the site, the program on Solana Explorer, and <code>docs/EVIDENCE.md</code> on GitHub.</li>
-    <li>Use a private window for the first load so the build animation plays.</li>
-  </ul>
-
-  <div class="warn"><b>Say these plainly if asked.</b> It runs on Solana <b>devnet</b> with a test token (Demo USD). The program is <b>not audited</b>. Projects marked “Demo data” are samples; projects marked “Live on devnet” are real on-chain.</div>
-
-  <h2>If something goes wrong</h2>
-  <div class="grid">
-    <div class="box"><b>Devnet is slow or a transaction fails.</b><br>Skip the live fund. Open <code>docs/EVIDENCE.md</code> and click any transaction from the full demo run. The playground still shows the logic, offline.</div>
-    <div class="box"><b>Wallet won't connect.</b><br>Check Phantom is on Devnet, refresh, try again once. Then move on to the “Live on Solana” section and Explorer links.</div>
-    <div class="box"><b>The 3D or animations lag on the venue laptop.</b><br>Appearance → Build animation: <b>Off</b>. Everything else works the same.</div>
-    <div class="box"><b>You run over time.</b><br>Drop the Launch wizard step (2:00). The playground, the real fund and the Explorer proof are the core.</div>
-  </div>
-
-  <h2>Numbers and links to know</h2>
-  <div class="box">
-    Program ID: <code>6oG8GG6m7X4RcYtZ2vWVwxzSRAe23PH37e9h3e92Lp1F</code><br>
-    Explorer: <code>explorer.solana.com/address/6oG8GG6m7X4RcYtZ2vWVwxzSRAe23PH37e9h3e92Lp1F?cluster=devnet</code><br>
-    Demo USD mint: <code>2Ggp9rj4jrsFZaHVgyQoiaj7F8Cgy9wfxb64diSigrA1</code> (6 decimals, no freeze authority)<br>
-    Success run: 300 raised → 150 + 150 released → Completed. Failure run: 50 released, then refunds 16.5 / 16.5 / 17 → vault 0.
-  </div>
-
-  <h2>Quick answers</h2>
-  <div class="grid qa">
-    <div class="box"><p class="q">Why not GoFundMe?</p>It hands over all the money at once. We release it in stages, only after backers approve, and refund the rest if the project fails.</div>
-    <div class="box"><p class="q">What if the team disappears?</p>Every milestone has a deadline. Miss it and anyone can mark the project failed; backers claim refunds.</div>
-    <div class="box"><p class="q">Why Solana?</p>Fees are a fraction of a cent, transactions confirm in about a second, there's native USDC, and every step is public.</div>
-    <div class="box"><p class="q">Can someone fake many backers?</p>Votes are weighted by money, not wallets, so splitting funds adds no power. Creators can't fund or vote on their own project.</div>
-  </div>
-</section>
-
+  <p>Every campus is full of great ideas that never get built because the students behind them need a few hundred dollars and don't have it, while the alumni, parents and local businesses who could help hold back for one reason: once you send money, you can't see where it goes. <span class="cue">[landing page builds itself]</span> CrowdCampus fixes that with milestone escrow on Solana. A student team splits its goal into milestones, backers fund the project, and the money goes into a vault that nobody controls, not the team and not us. <span class="cue">[scroll to “See the escrow work”, close funding, submit evidence, approve, release]</span> When the team finishes a milestone, it posts the evidence and backers vote, weighted by what they gave; if the vote passes, only that milestone's share leaves the vault, and if the work is rejected twice, the project fails and everyone gets back what's left, in proportion to what they put in. That was a simulation, so let me show you the real thing. <span class="cue">[connect Phantom, sign in, open Solar Drip Irrigation, fund 25, open the Explorer link]</span> I sign in with my Solana wallet, with no password, and fund a live project; that is a real transaction on Solana devnet, and the money is now sitting in the project's vault, not in the students' wallet. <span class="cue">[back to “Live on Solana devnet”]</span> Every deposit, vote, release and refund is public, and we've run the full lifecycle on-chain: one project completed and paid out three hundred out of three hundred, and one failed and refunded sixteen and a half, sixteen and a half and seventeen, leaving the vault at exactly zero. <span class="cue">[open the launch wizard, stop on Review]</span> When students publish, a fingerprint of their description goes on-chain, so the page can't be quietly changed after people have given money. <span class="cue">[open Appearance, choose the Solana theme, click Explore]</span> And because it's built for students, it should feel like theirs, with themes and a crew of campus cursors that builds every page as you browse. We chose Solana because fees are a fraction of a cent, so even a five-dollar backer isn't eaten by costs, transactions settle in about a second, and everything is open for anyone to check. Next we're adding student verification by university email, card payments for backers without crypto, and a security audit before any real money. CrowdCampus: great ideas deserve a chance, and backers deserve proof. Thank you.</p>
+  <p class="foot">Runs on Solana devnet with a test token (Demo USD); the program is not audited. Program ID 6oG8GG6m7X4RcYtZ2vWVwxzSRAe23PH37e9h3e92Lp1F. Before presenting: start the site, set Phantom to Devnet, and fund your wallet with <code>npm run devnet:faucet -- &lt;address&gt;</code>.</p>
 </body>
 </html>

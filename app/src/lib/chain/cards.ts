@@ -4,6 +4,18 @@ import { CATEGORIES } from "@/lib/types";
 import { uiStatus } from "./program";
 import { listLiveProjects, type LiveProject } from "./store";
 
+// Illustrative photo per category for live projects (same licensed photos as the demo cards).
+const CATEGORY_PHOTO: Partial<Record<Category, string>> = {
+  Agriculture: "/covers/solar-irrigation-futminna.jpg",
+  AI: "/covers/yoruba-asr-unilag.jpg",
+  Health: "/covers/malaria-rdt-abu.jpg",
+  Education: "/covers/stem-kits-ui.jpg",
+  Engineering: "/covers/biogas-hostel.jpg",
+  Technology: "/covers/campus-ride-share.jpg",
+  Creative: "/covers/adire-studio.jpg",
+  Research: "/covers/water-quality-research.jpg",
+};
+
 /** Card-shaped view of a live devnet project. Money figures come from the chain. */
 export function liveToCard({ chain, meta }: LiveProject): Project {
   const d = meta?.draft;
@@ -29,6 +41,7 @@ export function liveToCard({ chain, meta }: LiveProject): Project {
     status: uiStatus(chain),
     team: d?.team ? d.team.split("\n").filter(Boolean) : [],
     hue,
+    image: d ? CATEGORY_PHOTO[category] : undefined,
     milestones: Array.from({ length: chain.milestoneCount }, (_, i) => ({
       title: d?.milestones[i]?.title ?? `Milestone ${i + 1}`,
       deliverable: d?.milestones[i]?.deliverable ?? "",

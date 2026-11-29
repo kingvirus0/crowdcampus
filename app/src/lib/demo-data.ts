@@ -5,6 +5,7 @@ import type { Project } from "./types";
 export const DEMO_PROJECTS: Project[] = [
   {
     id: "solar-irrigation-futminna",
+    image: "/covers/solar-irrigation-futminna.jpg",
     isDemo: true,
     title: "Solar Drip Irrigation for Campus Farms",
     summary: "Low-cost solar pumps and drip lines so the agric faculty farm can grow through the dry season.",
@@ -33,6 +34,7 @@ export const DEMO_PROJECTS: Project[] = [
   },
   {
     id: "yoruba-asr-unilag",
+    image: "/covers/yoruba-asr-unilag.jpg",
     isDemo: true,
     title: "Open Yoruba Speech Recognition Dataset",
     summary: "500 hours of transcribed Yoruba speech, released openly so anyone can train voice tools.",
@@ -69,6 +71,7 @@ export const DEMO_PROJECTS: Project[] = [
   },
   {
     id: "malaria-rdt-abu",
+    image: "/covers/malaria-rdt-abu.jpg",
     isDemo: true,
     title: "Smartphone Reader for Malaria Test Strips",
     summary: "An app that reads rapid test strips from a phone photo and flags faint positives clinics miss.",
@@ -96,6 +99,7 @@ export const DEMO_PROJECTS: Project[] = [
   },
   {
     id: "stem-kits-ui",
+    image: "/covers/stem-kits-ui.jpg",
     isDemo: true,
     title: "Weekend STEM Kits for Ibadan Secondary Schools",
     summary: "Student volunteers run hands-on electronics clubs in five public schools, every Saturday for a term.",
@@ -121,6 +125,7 @@ export const DEMO_PROJECTS: Project[] = [
   },
   {
     id: "biogas-hostel",
+    image: "/covers/biogas-hostel.jpg",
     isDemo: true,
     title: "Hostel Kitchen Biogas Digester",
     summary: "Turn hostel food waste into cooking gas for the student kitchen.",
@@ -146,6 +151,7 @@ export const DEMO_PROJECTS: Project[] = [
   },
   {
     id: "campus-ride-share",
+    image: "/covers/campus-ride-share.jpg",
     isDemo: true,
     title: "Keke Pool: Shared Campus Rides",
     summary: "A booking app that fills keke napep seats on fixed campus routes and cuts the fare per rider.",
@@ -172,6 +178,7 @@ export const DEMO_PROJECTS: Project[] = [
   },
   {
     id: "adire-studio",
+    image: "/covers/adire-studio.jpg",
     isDemo: true,
     title: "Adire Textile Print Studio",
     summary: "A student-run studio reviving indigo adire dyeing, selling to campus and online.",
@@ -197,6 +204,7 @@ export const DEMO_PROJECTS: Project[] = [
   },
   {
     id: "water-quality-research",
+    image: "/covers/water-quality-research.jpg",
     isDemo: true,
     title: "Mapping Well-Water Quality Around Campus",
     summary: "Test 200 hand-dug wells for E. coli and nitrates and publish an open map for residents.",

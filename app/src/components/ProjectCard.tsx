@@ -11,7 +11,7 @@ export function ProjectCard({ p }: { p: Project }) {
       href={`/projects/${p.id}`}
       className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-card transition-shadow hover:shadow-lg hover:shadow-ink/5"
     >
-      <Cover hue={p.hue} category={p.category} className="h-36" />
+      <Cover hue={p.hue} category={p.category} image={p.image} className="h-36" />
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge status={p.status} />

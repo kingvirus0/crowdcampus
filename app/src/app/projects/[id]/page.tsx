@@ -6,6 +6,7 @@ import type { Milestone, Project } from "@/lib/types";
 import { deadlineLabel, pct, shortHash, usd } from "@/lib/format";
 import { ComingSoon, Cover, DemoBadge, ProgressBar, StatusBadge, VerifiedBadge } from "@/components/ui";
 import { FundButton } from "./FundButton";
+import coverCredits from "@/lib/cover-credits.json";
 import { LiveProjectView } from "@/components/chain/LiveProjectView";
 import { fetchChainProject, getMeta } from "@/lib/chain/store";
 import { ResourcePledges } from "./ResourcePledges";
@@ -33,7 +34,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
     if (!chain) notFound();
     const meta = await getMeta(id);
     return <LiveProjectView initial={chain} draft={meta?.draft ?? null} />;
-  }
+  }  const credit = (coverCredits as Record<string, { title: string; creator: string | null; license: string; licenseVersion: string; licenseUrl: string; source: string }>)[p.id];
+
   const percent = pct(p.raised, p.goal);
 
   return (
@@ -57,7 +59,20 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_360px]">
         <div className="min-w-0 space-y-10">
           <div data-build="frame">
-            <Cover hue={p.hue} category={p.category} className="h-56 rounded-2xl sm:h-72" />
+            <Cover hue={p.hue} category={p.category} image={p.image} alt={p.title} className="h-56 rounded-2xl sm:h-72" />
+            {credit && (
+              <p className="mt-2 text-xs text-muted">
+                Photo:{" "}
+                <a href={credit.source} target="_blank" rel="noreferrer" className="underline hover:text-ink">
+                  {credit.title}
+                </a>
+                {credit.creator && <> by {credit.creator}</>},{" "}
+                <a href={credit.licenseUrl} target="_blank" rel="noreferrer" className="underline hover:text-ink">
+                  {credit.license === "cc0" ? "CC0" : `CC ${credit.license.toUpperCase()} ${credit.licenseVersion}`}
+                </a>
+                . Illustrative stock photo of the topic, not of this team.
+              </p>
+            )}
           </div>
 
           <section>

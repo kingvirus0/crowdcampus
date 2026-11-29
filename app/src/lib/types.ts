@@ -49,5 +49,6 @@ export interface Project {
   status: ProjectStatus;
   milestones: Milestone[];
   team: string[];
-  hue: number; // cover gradient
+  hue: number; // cover gradient (used when there's no photo)
+  image?: string; // cover photo under /public, e.g. /covers/<id>.jpg
 }
