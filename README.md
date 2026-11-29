@@ -68,6 +68,7 @@ The [devnet operator scripts](app/scripts/devnet/) are separate from these check
 ## Contributors
 
 - [@M-POPSY](https://github.com/M-POPSY)
+- [@Ms-blueprint](https://github.com/Ms-blueprint)
 
 ## License
 
