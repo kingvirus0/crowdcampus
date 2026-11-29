@@ -1,60 +1,69 @@
 # CrowdCampus
 
-**Turning Campus Ideas Into Reality.** Student crowdfunding on Solana with program-controlled milestone escrow.
+CrowdCampus is a crowdfunding app for student projects on Solana. Backers deposit contributions into a vault instead of sending the whole budget straight to the team. When the team finishes a milestone, backers review the evidence and vote on whether to release that milestone's share.
 
-> Status: **Phase 1 WIP** — Anchor program scaffold + planning docs. Not audited. Devnet only.
+**Devnet demo:** Demo USD is a test token with no monetary value. The escrow program is unaudited; do not use real funds.
 
-## Stack
+[Run locally](#run-locally) | [See the on-chain evidence](docs/EVIDENCE.md) | [Three-minute demo script (PDF)](docs/presentation/CrowdCampus-3min-Demo.pdf)
 
-- Anchor 0.32.1 · Solana CLI 4.4.2 · `@coral-xyz/anchor` 0.32.1
-- Next.js demo in `app/` (Supabase integration is planned)
-- LiteSVM program tests (in progress)
+![CrowdCampus landing page with the interactive escrow vault and links to explore or launch a project](docs/screenshots/home.webp)
 
-## Website demo
+## Follow a project
 
-From `app/`, run `npm ci` and `npm run dev`, then open <http://localhost:3001>.
-On a project page, **Offer resources** lets you pledge API credits or a gifted
-subscription. Pledges stay in that browser; nothing is sent to the team or added
-to the funding total. No wallet or API keys are needed.
+1. **Launch.** A team sets a funding goal, a deadline, and a budget share for each milestone. The program records those terms and a hash of the project description.
+2. **Back.** Supporters deposit Demo USD into the project's vault. If the funding period ends below goal, backers can reclaim their contributions.
+3. **Vote.** The team submits evidence for the next milestone. Each backer's vote is weighted by their contribution. A passing vote unlocks only that milestone's share for the team.
+4. **Settle.** If all milestones pass, the team receives the full budget. If the project fails after an earlier payout, backers can claim a proportional share of what remains.
 
-For browser tests, run `npx playwright install chromium` once and then `npm test`
-from `app/`. To use an existing Chromium installation, set `CHROMIUM_PATH` to its
-executable instead.
+On **Explore**, filter by campus, category, or funding status. **Live on devnet** identifies projects backed by on-chain accounts; **Demo data** identifies examples you can browse without a wallet.
 
-## Live on Solana devnet
+![Explore board showing a live campus irrigation project alongside sample speech recognition and STEM projects](docs/screenshots/explore.webp)
 
-- Program: [`6oG8GG6m7X4RcYtZ2vWVwxzSRAe23PH37e9h3e92Lp1F`](https://explorer.solana.com/address/6oG8GG6m7X4RcYtZ2vWVwxzSRAe23PH37e9h3e92Lp1F?cluster=devnet)
-- Demo USD mint (test token, no freeze authority): `2Ggp9rj4jrsFZaHVgyQoiaj7F8Cgy9wfxb64diSigrA1`
-- Proof of a full success and a full failure-with-refunds lifecycle: [`docs/EVIDENCE.md`](docs/EVIDENCE.md)
+Sample project pages also let you **Offer resources** instead of money: choose API credits or a gifted software subscription. These pledges stay in your browser. They do not contact the team, move tokens, or count toward the funding goal.
 
-From `app/`:
+## Check the escrow on devnet
 
-| Command | What it does |
-|---|---|
-| `npm run devnet:demo` | Runs both spec scenarios on devnet and prints an Explorer link per transaction |
-| `npm run devnet:faucet -- <wallet>` | Sends 500 Demo USD and 0.2 SOL to your Phantom/Solflare (devnet) |
-| `npx tsx scripts/devnet/publish-sample.mts` | Publishes a described project the same way the Launch wizard does |
-| `npm run test:siws` | End-to-end check of Sign in with Solana (needs the site running) |
+The activity panel links each event to Solana Explorer. The screenshot below is a snapshot; the linked accounts show the on-chain record. Two projects illustrate the difference between a payout and a refund:
 
-The deployer key lives in `.keys/deployer.json` (git-ignored). Project descriptions for live projects
-are stored in `app/data/` (git-ignored) after being checked against the on-chain metadata hash.
+| Recorded project | Result |
+| --- | --- |
+| [Both milestones approved](https://explorer.solana.com/address/ADZHPrz1aiBXQfm8G9Zu7ELpfJ4xBvyJ8n69rmd4b4jX?cluster=devnet) | Three backers contributed 100 Demo USD each. The team received two payouts of 150; the vault ended empty. |
+| [Second milestone rejected](https://explorer.solana.com/address/B1aa3yazFEtst4R53cJ4EW7q8AtzkZXu83n7ekQhptRb?cluster=devnet) | The team received 50 of 100 Demo USD for the first milestone. After the project failed, the backers reclaimed 16.5, 16.5, and 17. |
 
-## Docs
+![Devnet activity panel with escrow totals and recent funding, project failure, and refund transactions](docs/screenshots/devnet-activity.webp)
 
-- Plan: `docs/superpowers/plans/2026-11-28-crowdcampus-phase1-2.md`
-- Decisions: `docs/DECISIONS.md`
-- Progress: `docs/PROGRESS.md`
-- Evidence: `docs/EVIDENCE.md`
-- Assessment: `docs/assessment.md`
-- Versions: `docs/versions.md`
+[Escrow program](https://explorer.solana.com/address/6oG8GG6m7X4RcYtZ2vWVwxzSRAe23PH37e9h3e92Lp1F?cluster=devnet) | [Demo USD mint](https://explorer.solana.com/address/2Ggp9rj4jrsFZaHVgyQoiaj7F8Cgy9wfxb64diSigrA1?cluster=devnet) | [Deployment receipt and test results](docs/EVIDENCE.md)
 
-## Quick start (once Phase 2 is green)
+## Run locally
 
-```bash
-pnpm install
-anchor build
-anchor test
+With Node.js 24 and npm installed, run these commands from the repository root:
+
+```sh
+cd app
+npm ci
+npm run dev
 ```
+
+Open <http://localhost:3001>. No wallet, deployer key, or Solana CLI is needed to browse. To publish, fund, or vote on a live project, connect a devnet wallet with test SOL for transaction fees. Funding also requires Demo USD.
+
+The [Next.js app](app/) reads balances and votes from Solana. It stores project descriptions in `app/data/` after checking them against the on-chain hash. That directory is local to each server and isn't in Git, so a fresh checkout may not list the same live projects as the screenshots. The [Rust escrow program](programs/crowdcampus/) uses Anchor 0.32.1.
+
+### Development checks
+
+| Where | Command | What it checks |
+| --- | --- | --- |
+| `app/` | `npm run typecheck` or `npm run build` | TypeScript or a production build |
+| `app/` | `npx playwright install chromium`, then `npm test` | Browser flows; set `CHROMIUM_PATH` instead to use an existing Chromium executable |
+| `app/` | `npm run test:siws` | Sign in with Solana against the running local site |
+| Repository root | `cargo test -p crowdcampus --lib` | Escrow calculations and voting rules |
+
+The [devnet operator scripts](app/scripts/devnet/) are separate from these checks. With a configured, funded devnet signer, `npm run devnet:demo` submits transactions for both outcomes above. `npm run devnet:faucet -- <wallet>` supplies test tokens and test SOL; `npx tsx scripts/devnet/publish-sample.mts` publishes a sample project. Run these from `app/`, not as part of normal setup.
+
+## Project notes
+
+- [Product specification](docs/SPEC.md), [design decisions](docs/DECISIONS.md), and [toolchain versions](docs/versions.md)
+- [Presentation guide (PDF)](docs/presentation/CrowdCampus-Presentation-Guide.pdf) and [project cover photo credits](docs/PHOTO_CREDITS.md)
+- [Original build plan](docs/superpowers/plans/2026-11-28-crowdcampus-phase1-2.md), [early progress notes](docs/PROGRESS.md), and [project assessment](docs/assessment.md)
 
 ## Contributors
 
@@ -62,4 +71,4 @@ anchor test
 
 ## License
 
-TBD
+No project-wide license has been specified. The project cover photos retain the licenses listed in the [photo credits](docs/PHOTO_CREDITS.md).
