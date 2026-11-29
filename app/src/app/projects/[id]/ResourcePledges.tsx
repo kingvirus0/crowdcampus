@@ -6,10 +6,23 @@ const offers = new Map([
   ["credits-25", "$25 in API credits"],
   ["credits-50", "$50 in API credits"],
   ["credits-100", "$100 in API credits"],
-  ["claude-1", "1 month of Claude Pro"],
-  ["claude-3", "3 months of Claude Pro"],
+  ["subscription-1", "Software subscription (1 month)"],
+  ["subscription-3", "Software subscription (3 months)"],
 ]);
 const offerIds = Array.from(offers.keys());
+
+function storageKeys(prefix: string, id: string) {
+  const current = prefix + id;
+  if (!id.startsWith("subscription-")) return [current];
+
+  // Earlier v1 gifts used <provider>-<months>. Read them in place until withdrawn.
+  const previous = Object.keys(localStorage).filter(key => {
+    if (key === current || !key.startsWith(prefix)) return false;
+    const term = /^(?!credits-)[a-z]+-(1|3)$/.exec(key.slice(prefix.length))?.[1];
+    return term !== undefined && id === `subscription-${term}`;
+  });
+  return [current, ...previous];
+}
 
 export function ResourcePledges({ projectId }: { projectId: string }) {
   const prefix = `crowdcampus:pledges:v1:${projectId}:`;
@@ -21,7 +34,7 @@ export function ResourcePledges({ projectId }: { projectId: string }) {
     function refresh(event?: StorageEvent) {
       if (event?.key && !event.key.startsWith(prefix)) return;
       try {
-        setSaved(offerIds.filter(id => localStorage.getItem(prefix + id) === "1"));
+        setSaved(offerIds.filter(id => storageKeys(prefix, id).some(key => localStorage.getItem(key) === "1")));
         setNotice("");
       } catch {
         setSaved(null);
@@ -37,8 +50,11 @@ export function ResourcePledges({ projectId }: { projectId: string }) {
     if (saved === null || !offers.has(id)) return;
     try {
       // Each offer has its own key so a second tab cannot overwrite other pledges.
-      if (add) localStorage.setItem(prefix + id, "1");
-      else localStorage.removeItem(prefix + id);
+      if (add) {
+        localStorage.setItem(prefix + id, "1");
+      } else {
+        for (const key of storageKeys(prefix, id)) localStorage.removeItem(key);
+      }
     } catch {
       setNotice("Change not saved. Your browser could not update local storage.");
       return;
