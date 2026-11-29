@@ -38,8 +38,12 @@ export function liveToCard({ chain, meta }: LiveProject): Project {
   };
 }
 
-/** Live projects as cards. Projects without a published description are listed last. */
-export async function liveCards(): Promise<Project[]> {
+/**
+ * Live projects as cards. By default only projects whose description was
+ * published (and verified against the on-chain hash) are listed; pass
+ * `all` to include bare on-chain projects, e.g. for platform totals.
+ */
+export async function liveCards({ all = false }: { all?: boolean } = {}): Promise<Project[]> {
   const live = await listLiveProjects();
-  return [...live.filter((l) => l.meta), ...live.filter((l) => !l.meta)].map(liveToCard);
+  return (all ? live : live.filter((l) => l.meta)).map(liveToCard);
 }

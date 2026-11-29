@@ -37,7 +37,8 @@ export function ExploreBoard({ projects }: { projects: Project[] }) {
           !needle ||
           [p.title, p.summary, p.creator, p.university, p.category].some((s) => s.toLowerCase().includes(needle))
       )
-      .sort(SORTS[sort].fn);
+      // Live devnet projects first, then the chosen order.
+      .sort((a, b) => Number(a.isDemo) - Number(b.isDemo) || SORTS[sort].fn(a, b));
   }, [projects, q, category, status, campus, sort]);
 
   return (

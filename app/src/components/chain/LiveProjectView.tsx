@@ -68,6 +68,7 @@ export function LiveProjectView({ initial, draft }: Props) {
   const [amount, setAmount] = useState("25");
   const [evidence, setEvidence] = useState("");
   const [faucetMsg, setFaucetMsg] = useState<string | null>(null);
+  const [stale, setStale] = useState(false);
   const [, tick] = useState(0);
   const { connection, wallet, run, busy, error, log } = useCrowd();
   const { setVisible } = useWalletModal();
@@ -107,18 +108,27 @@ export function LiveProjectView({ initial, draft }: Props) {
     }
   }, [connection, project, mint, me]);
 
+  // Background refresh: on a network or rate-limit hiccup keep the last good
+  // data and say so, rather than throwing.
+  const safeRefresh = useCallback(() => {
+    refresh().then(
+      () => setStale(false),
+      () => setStale(true)
+    );
+  }, [refresh]);
+
   useEffect(() => {
-    void refresh();
-    const poll = setInterval(() => void refresh(), 15000);
+    safeRefresh();
+    const poll = setInterval(safeRefresh, 15000);
     const clock = setInterval(() => tick((t) => t + 1), 1000);
     return () => {
       clearInterval(poll);
       clearInterval(clock);
     };
-  }, [refresh]);
+  }, [safeRefresh]);
 
   const after = async (sig: string | null) => {
-    if (sig) await refresh();
+    if (sig) safeRefresh();
   };
 
   // ------------------------------------------------------------ actions
@@ -218,7 +228,7 @@ export function LiveProjectView({ initial, draft }: Props) {
       body: JSON.stringify({ address: me?.toBase58() }),
     }).then((x) => x.json());
     setFaucetMsg(r.error ?? `Received ${r.amount} ${MINT_LABEL}.`);
-    await refresh();
+    safeRefresh();
   };
 
   // ------------------------------------------------------------ view
@@ -481,6 +491,7 @@ export function LiveProjectView({ initial, draft }: Props) {
                 </>
               )}
               {busy && <p className="text-sm text-ink-soft">{busy}: confirm in your wallet…</p>}
+              {stale && <p className="text-xs text-muted">Couldn&apos;t reach devnet just now; showing the last known state. Retrying…</p>}
               {error && <p className="rounded-lg bg-rose-soft p-3 text-sm text-rose">{error}</p>}
             </div>
           </div>

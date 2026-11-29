@@ -22,7 +22,28 @@ export const RPC = process.env.RPC_URL || "https://api.devnet.solana.com";
 export const DECIMALS = 6;
 export const UNIT = 10 ** DECIMALS;
 
-export const connection = new Connection(RPC, "confirmed");
+// The public devnet RPC rate-limits bursts (HTTP 429). Space every request
+// at least MIN_GAP_MS apart through one shared queue.
+const MIN_GAP_MS = Number(process.env.RPC_MIN_GAP_MS || 260);
+let nextSlot = 0;
+async function pacedFetch(input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) {
+  const now = Date.now();
+  const at = Math.max(now, nextSlot);
+  nextSlot = at + MIN_GAP_MS;
+  if (at > now) await new Promise((r) => setTimeout(r, at - now));
+  // Retry dropped connections. Safe for transactions too: a resent signed
+  // transaction has the same signature, so the cluster never applies it twice.
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await fetch(input, init);
+    } catch (e) {
+      if (attempt >= 6) throw e;
+      await new Promise((r) => setTimeout(r, 1500 * attempt));
+    }
+  }
+}
+
+export const connection = new Connection(RPC, { commitment: "confirmed", fetch: pacedFetch as typeof fetch });
 
 export function loadKeypair(p: string): Keypair {
   return Keypair.fromSecretKey(Uint8Array.from(JSON.parse(fs.readFileSync(p, "utf8"))));

@@ -1,35 +1,24 @@
 # PROGRESS
 
-## Status: Phase 1 in progress (WIP push)
-
-**Plan:** `docs/superpowers/plans/2026-11-28-crowdcampus-phase1-2.md`  
-**Ledger:** `.superpowers/sdd/2026-11-28-crowdcampus-phase1-2/progress.md` (gitignored)
+## Status (2026-11-29): program live on devnet, site wired end to end
 
 ### Done
-- [x] Plan written (Phase 1 + Phase 2a/2b, Tasks 1–12)
-- [x] Solana CLI 4.4.2, Anchor CLI 0.32.1, pnpm 10.18.3, rustc 1.100.1, node 24.19.0
-- [x] `anchor init` scaffold assembled at repo root; program renamed `crowdcampus`
-- [x] Phase 1 docs skeletons + `.gitignore` + `.env.example`
-- [x] First public GitHub push (this commit)
-
-### Not done (blocked / next)
-- [ ] Task 1 Step 2: LiteSVM smoke test → pin D2 versions
-- [ ] Task 1 Step 4: full evidence paste for toolchain
-- [ ] Task 2+: program state/instructions/tests
-- [ ] `anchor build && anchor test` green
-- [ ] Supabase, frontend, Devnet deploy, demo (Phases 3–8)
+- Anchor escrow program, all 12 instructions (SPEC §4 + §14), deployed to devnet: `6oG8GG6m7X4RcYtZ2vWVwxzSRAe23PH37e9h3e92Lp1F`
+- Demo USD mint + Config initialized; full success and failure lifecycles verified on-chain (see `EVIDENCE.md`)
+- Website: landing (swarm build intro, 3D vault hero, 3 themes), explore, project pages, launch wizard
+- Sign in with Solana (nonce + ed25519 verification, session cookie)
+- Live project pages: fund, close, submit/resubmit, vote, finalize, release, mark failed, refund from the visitor's wallet
+- Launch wizard publishes on-chain; server verifies the description against the on-chain hash
+- Test-token faucet route for visitors
 
 ### Tests run
-- None yet for the program (scaffold only).
+- `cargo test -p crowdcampus --lib`: 6 passed (local + CI)
+- `npm run test:siws`: 8/8
+- `npm run devnet:demo`: all checks passed (log in `docs/evidence/`)
+- `publish-sample.mts`: tampered description refused (409), matching accepted, live page renders
 
-### Blockers
-- None critical. LiteSVM pair selection still open (D2).
-
-### Next step
-1. Finish Task 1: LiteSVM smoke test in `/tmp/opencode`, record versions, commit Phase 1 complete.
-2. Task 2: program skeleton (errors, events, state types).
-
-### Remote
-- GitHub: https://github.com/kingvirus0/crowdcampus (public)
-- Branch: `main` → `origin/main`
-- First commit: `d426a81` `chore(phase1): WIP scaffold, plan, toolchain docs`
+### Known gaps / next
+- No LiteSVM integration test suite yet; program behaviour is verified on devnet by `devnet:demo`
+- Supabase (email auth, storage) not started; live descriptions use a local JSON file (not suitable for serverless hosting)
+- Program built in GitHub Actions (local platform-tools download stalls on this network)
+- Program is unaudited; devnet only

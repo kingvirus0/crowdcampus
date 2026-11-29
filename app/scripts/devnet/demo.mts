@@ -29,7 +29,7 @@ import {
 const info = readDevnet();
 if (!info) throw new Error("Run setup.mts first.");
 const mint = new PublicKey(info.mint);
-const FUNDING_SECS = 30;
+const FUNDING_SECS = 90; // headroom for a rate-limited public RPC
 
 let failures = 0;
 const log = (s: string) => console.log(s);
@@ -184,8 +184,11 @@ class ProjectRun {
 const statusName = (s: any) => Object.keys(s.status)[0];
 
 log(`CrowdCampus devnet demo · program ${info.programId}\nPreparing wallets…`);
-const [creatorA, creatorB] = await Promise.all([newWallet("creatorA", 0), newWallet("creatorB", 0)]);
-const backers = await Promise.all(["ada", "bayo", "chidi"].map((n) => newWallet(n, 200)));
+// One at a time: parallel setup bursts past the public RPC's rate limit.
+const creatorA = await newWallet("creatorA", 0);
+const creatorB = await newWallet("creatorB", 0);
+const backers: Wallet[] = [];
+for (const n of ["ada", "bayo", "chidi"]) backers.push(await newWallet(n, 200));
 const [b1, b2, b3] = backers;
 
 const A = new ProjectRun(creatorA);

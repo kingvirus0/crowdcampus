@@ -56,8 +56,8 @@ const FAQ = [
 ];
 
 export default async function Home() {
-  const live = await liveCards(); // real devnet projects only, never demo data
-  const featured = [...live.filter((p) => p.title !== "On-chain project"), ...DEMO_PROJECTS]
+  const live = await liveCards({ all: true }); // every real devnet project, never demo data
+  const featured = [...(await liveCards()), ...DEMO_PROJECTS]
     .filter((p) => ["Funding", "Voting", "Active"].includes(p.status))
     .slice(0, 3);
 

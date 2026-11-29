@@ -21,6 +21,24 @@ For browser tests, run `npx playwright install chromium` once and then `npm test
 from `app/`. To use an existing Chromium installation, set `CHROMIUM_PATH` to its
 executable instead.
 
+## Live on Solana devnet
+
+- Program: [`6oG8GG6m7X4RcYtZ2vWVwxzSRAe23PH37e9h3e92Lp1F`](https://explorer.solana.com/address/6oG8GG6m7X4RcYtZ2vWVwxzSRAe23PH37e9h3e92Lp1F?cluster=devnet)
+- Demo USD mint (test token, no freeze authority): `2Ggp9rj4jrsFZaHVgyQoiaj7F8Cgy9wfxb64diSigrA1`
+- Proof of a full success and a full failure-with-refunds lifecycle: [`docs/EVIDENCE.md`](docs/EVIDENCE.md)
+
+From `app/`:
+
+| Command | What it does |
+|---|---|
+| `npm run devnet:demo` | Runs both spec scenarios on devnet and prints an Explorer link per transaction |
+| `npm run devnet:faucet -- <wallet>` | Sends 500 Demo USD and 0.2 SOL to your Phantom/Solflare (devnet) |
+| `npx tsx scripts/devnet/publish-sample.mts` | Publishes a described project the same way the Launch wizard does |
+| `npm run test:siws` | End-to-end check of Sign in with Solana (needs the site running) |
+
+The deployer key lives in `.keys/deployer.json` (git-ignored). Project descriptions for live projects
+are stored in `app/data/` (git-ignored) after being checked against the on-chain metadata hash.
+
 ## Docs
 
 - Plan: `docs/superpowers/plans/2026-11-28-crowdcampus-phase1-2.md`
